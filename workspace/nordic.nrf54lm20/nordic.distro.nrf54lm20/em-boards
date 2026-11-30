@@ -1,0 +1,12 @@
+## Pin values are (port << 8) | pin. Source: Zephyr boards/nordic/nrf54lm20dk DTS files.
+NRF54LM20_DK :
+    activeLowLeds:  false
+    pins:
+        appBut:     0x11A   ## P1.26  Button 0 (active-low, needs pull-up)
+        appLed:     0x116   ## P1.22  LED 0
+        appOut:     0x006   ## P0.06  UARTE30 TXD -> J-Link virtual COM port
+        sysDbgA:    0x105   ## P1.05  Arduino D8
+        sysDbgB:    0x106   ## P1.06  Arduino D7
+        sysDbgC:    0x107   ## P1.07  Arduino D6
+        sysDbgD:    0x305   ## P3.05  Arduino A0
+        sysLed:     0x119   ## P1.25  LED 1
