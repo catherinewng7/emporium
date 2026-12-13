@@ -16,6 +16,7 @@ const TYPE_SET = new Set<string>([
     'RRAMC',
     'REGULATORS',
     'RESET',
+    'SPIM',
     'TAMPC',
     'TIMER',
     'UART',
@@ -38,6 +39,8 @@ const INSTS = [
     ['RRAMC', 'RRAMC'],
     ['REGULATORS', 'REGULATORS'],
     ['RESET', 'RESET'],
+    ['SPIM00', 'SPIM'],
+    ['SPIM22', 'SPIM'],
     ['TAMPC', 'TAMPC'],
     ['TIMER20', 'TIMER'],
     ['UARTE30', 'UARTE'],
@@ -45,6 +48,7 @@ const INSTS = [
 ]
 const INDICIES = [
     ['P', 'GPIO'],
+    ['SPIM', 'SPIM'],
 ]
 
 let meta = em.$outfile('REGS.em.ts')

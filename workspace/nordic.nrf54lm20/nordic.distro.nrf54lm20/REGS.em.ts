@@ -745,6 +745,195 @@ export interface RRAMC_t {
     REGION: dim_t<RRAMC_REGION_t, 6>
 }
 
+// -------- SPIM_TASKS_DMA_RX -------- //
+
+export interface SPIM_TASKS_DMA_RX_t {
+    ENABLEMATCH: dim_t<$Reg, 4>
+    DISABLEMATCH: dim_t<$Reg, 4>
+}
+
+// -------- SPIM_TASKS_DMA -------- //
+
+export interface SPIM_TASKS_DMA_t {
+    RESERVED: dim_t<$Reg, 2>
+    RX: SPIM_TASKS_DMA_RX_t
+}
+
+// -------- SPIM_SUBSCRIBE_DMA_RX -------- //
+
+export interface SPIM_SUBSCRIBE_DMA_RX_t {
+    ENABLEMATCH: dim_t<$Reg, 4>
+    DISABLEMATCH: dim_t<$Reg, 4>
+}
+
+// -------- SPIM_SUBSCRIBE_DMA -------- //
+
+export interface SPIM_SUBSCRIBE_DMA_t {
+    RESERVED: dim_t<$Reg, 2>
+    RX: SPIM_SUBSCRIBE_DMA_RX_t
+}
+
+// -------- SPIM_EVENTS_DMA_RX -------- //
+
+export interface SPIM_EVENTS_DMA_RX_t {
+    END: $Reg
+    READY: $Reg
+    BUSERROR: $Reg
+    MATCH: dim_t<$Reg, 4>
+}
+
+// -------- SPIM_EVENTS_DMA_TX -------- //
+
+export interface SPIM_EVENTS_DMA_TX_t {
+    END: $Reg
+    READY: $Reg
+    BUSERROR: $Reg
+}
+
+// -------- SPIM_EVENTS_DMA -------- //
+
+export interface SPIM_EVENTS_DMA_t {
+    RX: SPIM_EVENTS_DMA_RX_t
+    TX: SPIM_EVENTS_DMA_TX_t
+}
+
+// -------- SPIM_PUBLISH_DMA_RX -------- //
+
+export interface SPIM_PUBLISH_DMA_RX_t {
+    END: $Reg
+    READY: $Reg
+    BUSERROR: $Reg
+    MATCH: dim_t<$Reg, 4>
+}
+
+// -------- SPIM_PUBLISH_DMA_TX -------- //
+
+export interface SPIM_PUBLISH_DMA_TX_t {
+    END: $Reg
+    READY: $Reg
+    BUSERROR: $Reg
+}
+
+// -------- SPIM_PUBLISH_DMA -------- //
+
+export interface SPIM_PUBLISH_DMA_t {
+    RX: SPIM_PUBLISH_DMA_RX_t
+    TX: SPIM_PUBLISH_DMA_TX_t
+}
+
+// -------- SPIM_IFTIMING -------- //
+
+export interface SPIM_IFTIMING_t {
+    RXDELAY: $Reg
+    CSNDUR: $Reg
+}
+
+// -------- SPIM_PSEL -------- //
+
+export interface SPIM_PSEL_t {
+    SCK: $Reg
+    MOSI: $Reg
+    MISO: $Reg
+    DCX: $Reg
+    CSN: $Reg
+}
+
+// -------- SPIM_DMA_RX_MATCH -------- //
+
+export interface SPIM_DMA_RX_MATCH_t {
+    CONFIG: $Reg
+    CANDIDATE: dim_t<$Reg, 4>
+}
+
+// -------- SPIM_DMA_RX -------- //
+
+export interface SPIM_DMA_RX_t {
+    RESERVED: $Reg
+    PTR: $Reg
+    MAXCNT: $Reg
+    AMOUNT: $Reg
+    RESERVED1: $Reg
+    LIST: $Reg
+    RESERVED2: $Reg
+    TERMINATEONBUSERROR: $Reg
+    BUSERRORADDRESS: $Reg
+    MATCH: SPIM_DMA_RX_MATCH_t
+}
+
+// -------- SPIM_DMA_TX -------- //
+
+export interface SPIM_DMA_TX_t {
+    RESERVED: $Reg
+    PTR: $Reg
+    MAXCNT: $Reg
+    AMOUNT: $Reg
+    RESERVED1: $Reg
+    LIST: $Reg
+    RESERVED2: $Reg
+    TERMINATEONBUSERROR: $Reg
+    BUSERRORADDRESS: $Reg
+}
+
+// -------- SPIM_DMA -------- //
+
+export interface SPIM_DMA_t {
+    RX: SPIM_DMA_RX_t
+    TX: SPIM_DMA_TX_t
+}
+
+// -------- SPIM -------- //
+
+export interface SPIM_t {
+    TASKS_START: $Reg
+    TASKS_STOP: $Reg
+    RESERVED: $Reg
+    TASKS_SUSPEND: $Reg
+    TASKS_RESUME: $Reg
+    RESERVED1: dim_t<$Reg, 5>
+    TASKS_DMA: SPIM_TASKS_DMA_t
+    RESERVED2: dim_t<$Reg, 12>
+    SUBSCRIBE_START: $Reg
+    SUBSCRIBE_STOP: $Reg
+    RESERVED3: $Reg
+    SUBSCRIBE_SUSPEND: $Reg
+    SUBSCRIBE_RESUME: $Reg
+    RESERVED4: dim_t<$Reg, 5>
+    SUBSCRIBE_DMA: SPIM_SUBSCRIBE_DMA_t
+    RESERVED5: dim_t<$Reg, 12>
+    EVENTS_STARTED: $Reg
+    EVENTS_STOPPED: $Reg
+    EVENTS_END: $Reg
+    RESERVED6: dim_t<$Reg, 16>
+    EVENTS_DMA: SPIM_EVENTS_DMA_t
+    RESERVED7: dim_t<$Reg, 3>
+    PUBLISH_STARTED: $Reg
+    PUBLISH_STOPPED: $Reg
+    PUBLISH_END: $Reg
+    RESERVED8: dim_t<$Reg, 16>
+    PUBLISH_DMA: SPIM_PUBLISH_DMA_t
+    RESERVED9: dim_t<$Reg, 3>
+    SHORTS: $Reg
+    RESERVED10: dim_t<$Reg, 64>
+    INTENSET: $Reg
+    INTENCLR: $Reg
+    RESERVED11: dim_t<$Reg, 125>
+    ENABLE: $Reg
+    RESERVED12: dim_t<$Reg, 10>
+    PRESCALER: $Reg
+    RESERVED13: dim_t<$Reg, 9>
+    CONFIG: $Reg
+    RESERVED14: dim_t<$Reg, 21>
+    IFTIMING: SPIM_IFTIMING_t
+    DCXCNT: $Reg
+    CSNPOL: $Reg
+    RESERVED15: $Reg
+    ORC: $Reg
+    RESERVED16: dim_t<$Reg, 15>
+    PSEL: SPIM_PSEL_t
+    RESERVED17: dim_t<$Reg, 59>
+    DMA: SPIM_DMA_t
+}
+
 // -------- TAMPC_ACTIVESHIELD -------- //
 
 export interface TAMPC_ACTIVESHIELD_t {
@@ -9614,6 +9803,791 @@ export const RRAMC_READYNEXTTIMEOUT_EN_Min: any = '0x0UL'
 export const RRAMC_READYNEXTTIMEOUT_EN_Max: any = '0x1UL'
 export const RRAMC_READYNEXTTIMEOUT_EN_Disable: any = '0x0UL'
 export const RRAMC_READYNEXTTIMEOUT_EN_Enable: any = '0x1UL'
+export const SPIM_TASKS_DMA_RX_ENABLEMATCH_MaxCount: any = '4UL'
+export const SPIM_TASKS_DMA_RX_ENABLEMATCH_MaxIndex: any = '3UL'
+export const SPIM_TASKS_DMA_RX_ENABLEMATCH_MinIndex: any = '0UL'
+export const SPIM_TASKS_DMA_RX_ENABLEMATCH_ResetValue: any = '0x00000000UL'
+export const SPIM_TASKS_DMA_RX_ENABLEMATCH_ENABLEMATCH_Pos: any = '0UL'
+export const SPIM_TASKS_DMA_RX_ENABLEMATCH_ENABLEMATCH_Msk: any = '0x1UL << SPIM_TASKS_DMA_RX_ENABLEMATCH_ENABLEMATCH_Pos'
+export const SPIM_TASKS_DMA_RX_ENABLEMATCH_ENABLEMATCH_Min: any = '0x1UL'
+export const SPIM_TASKS_DMA_RX_ENABLEMATCH_ENABLEMATCH_Max: any = '0x1UL'
+export const SPIM_TASKS_DMA_RX_ENABLEMATCH_ENABLEMATCH_Trigger: any = '0x1UL'
+export const SPIM_TASKS_DMA_RX_DISABLEMATCH_MaxCount: any = '4UL'
+export const SPIM_TASKS_DMA_RX_DISABLEMATCH_MaxIndex: any = '3UL'
+export const SPIM_TASKS_DMA_RX_DISABLEMATCH_MinIndex: any = '0UL'
+export const SPIM_TASKS_DMA_RX_DISABLEMATCH_ResetValue: any = '0x00000000UL'
+export const SPIM_TASKS_DMA_RX_DISABLEMATCH_DISABLEMATCH_Pos: any = '0UL'
+export const SPIM_TASKS_DMA_RX_DISABLEMATCH_DISABLEMATCH_Msk: any = '0x1UL << SPIM_TASKS_DMA_RX_DISABLEMATCH_DISABLEMATCH_Pos'
+export const SPIM_TASKS_DMA_RX_DISABLEMATCH_DISABLEMATCH_Min: any = '0x1UL'
+export const SPIM_TASKS_DMA_RX_DISABLEMATCH_DISABLEMATCH_Max: any = '0x1UL'
+export const SPIM_TASKS_DMA_RX_DISABLEMATCH_DISABLEMATCH_Trigger: any = '0x1UL'
+export const SPIM_SUBSCRIBE_DMA_RX_ENABLEMATCH_MaxCount: any = '4UL'
+export const SPIM_SUBSCRIBE_DMA_RX_ENABLEMATCH_MaxIndex: any = '3UL'
+export const SPIM_SUBSCRIBE_DMA_RX_ENABLEMATCH_MinIndex: any = '0UL'
+export const SPIM_SUBSCRIBE_DMA_RX_ENABLEMATCH_ResetValue: any = '0x00000000UL'
+export const SPIM_SUBSCRIBE_DMA_RX_ENABLEMATCH_CHIDX_Pos: any = '0UL'
+export const SPIM_SUBSCRIBE_DMA_RX_ENABLEMATCH_CHIDX_Msk: any = '0xFFUL << SPIM_SUBSCRIBE_DMA_RX_ENABLEMATCH_CHIDX_Pos'
+export const SPIM_SUBSCRIBE_DMA_RX_ENABLEMATCH_CHIDX_Min: any = '0x00UL'
+export const SPIM_SUBSCRIBE_DMA_RX_ENABLEMATCH_CHIDX_Max: any = '0xFFUL'
+export const SPIM_SUBSCRIBE_DMA_RX_ENABLEMATCH_EN_Pos: any = '31UL'
+export const SPIM_SUBSCRIBE_DMA_RX_ENABLEMATCH_EN_Msk: any = '0x1UL << SPIM_SUBSCRIBE_DMA_RX_ENABLEMATCH_EN_Pos'
+export const SPIM_SUBSCRIBE_DMA_RX_ENABLEMATCH_EN_Min: any = '0x0UL'
+export const SPIM_SUBSCRIBE_DMA_RX_ENABLEMATCH_EN_Max: any = '0x1UL'
+export const SPIM_SUBSCRIBE_DMA_RX_ENABLEMATCH_EN_Disabled: any = '0x0UL'
+export const SPIM_SUBSCRIBE_DMA_RX_ENABLEMATCH_EN_Enabled: any = '0x1UL'
+export const SPIM_SUBSCRIBE_DMA_RX_DISABLEMATCH_MaxCount: any = '4UL'
+export const SPIM_SUBSCRIBE_DMA_RX_DISABLEMATCH_MaxIndex: any = '3UL'
+export const SPIM_SUBSCRIBE_DMA_RX_DISABLEMATCH_MinIndex: any = '0UL'
+export const SPIM_SUBSCRIBE_DMA_RX_DISABLEMATCH_ResetValue: any = '0x00000000UL'
+export const SPIM_SUBSCRIBE_DMA_RX_DISABLEMATCH_CHIDX_Pos: any = '0UL'
+export const SPIM_SUBSCRIBE_DMA_RX_DISABLEMATCH_CHIDX_Msk: any = '0xFFUL << SPIM_SUBSCRIBE_DMA_RX_DISABLEMATCH_CHIDX_Pos'
+export const SPIM_SUBSCRIBE_DMA_RX_DISABLEMATCH_CHIDX_Min: any = '0x00UL'
+export const SPIM_SUBSCRIBE_DMA_RX_DISABLEMATCH_CHIDX_Max: any = '0xFFUL'
+export const SPIM_SUBSCRIBE_DMA_RX_DISABLEMATCH_EN_Pos: any = '31UL'
+export const SPIM_SUBSCRIBE_DMA_RX_DISABLEMATCH_EN_Msk: any = '0x1UL << SPIM_SUBSCRIBE_DMA_RX_DISABLEMATCH_EN_Pos'
+export const SPIM_SUBSCRIBE_DMA_RX_DISABLEMATCH_EN_Min: any = '0x0UL'
+export const SPIM_SUBSCRIBE_DMA_RX_DISABLEMATCH_EN_Max: any = '0x1UL'
+export const SPIM_SUBSCRIBE_DMA_RX_DISABLEMATCH_EN_Disabled: any = '0x0UL'
+export const SPIM_SUBSCRIBE_DMA_RX_DISABLEMATCH_EN_Enabled: any = '0x1UL'
+export const SPIM_EVENTS_DMA_RX_END_ResetValue: any = '0x00000000UL'
+export const SPIM_EVENTS_DMA_RX_END_END_Pos: any = '0UL'
+export const SPIM_EVENTS_DMA_RX_END_END_Msk: any = '0x1UL << SPIM_EVENTS_DMA_RX_END_END_Pos'
+export const SPIM_EVENTS_DMA_RX_END_END_Min: any = '0x0UL'
+export const SPIM_EVENTS_DMA_RX_END_END_Max: any = '0x1UL'
+export const SPIM_EVENTS_DMA_RX_END_END_NotGenerated: any = '0x0UL'
+export const SPIM_EVENTS_DMA_RX_END_END_Generated: any = '0x1UL'
+export const SPIM_EVENTS_DMA_RX_READY_ResetValue: any = '0x00000000UL'
+export const SPIM_EVENTS_DMA_RX_READY_READY_Pos: any = '0UL'
+export const SPIM_EVENTS_DMA_RX_READY_READY_Msk: any = '0x1UL << SPIM_EVENTS_DMA_RX_READY_READY_Pos'
+export const SPIM_EVENTS_DMA_RX_READY_READY_Min: any = '0x0UL'
+export const SPIM_EVENTS_DMA_RX_READY_READY_Max: any = '0x1UL'
+export const SPIM_EVENTS_DMA_RX_READY_READY_NotGenerated: any = '0x0UL'
+export const SPIM_EVENTS_DMA_RX_READY_READY_Generated: any = '0x1UL'
+export const SPIM_EVENTS_DMA_RX_BUSERROR_ResetValue: any = '0x00000000UL'
+export const SPIM_EVENTS_DMA_RX_BUSERROR_BUSERROR_Pos: any = '0UL'
+export const SPIM_EVENTS_DMA_RX_BUSERROR_BUSERROR_Msk: any = '0x1UL << SPIM_EVENTS_DMA_RX_BUSERROR_BUSERROR_Pos'
+export const SPIM_EVENTS_DMA_RX_BUSERROR_BUSERROR_Min: any = '0x0UL'
+export const SPIM_EVENTS_DMA_RX_BUSERROR_BUSERROR_Max: any = '0x1UL'
+export const SPIM_EVENTS_DMA_RX_BUSERROR_BUSERROR_NotGenerated: any = '0x0UL'
+export const SPIM_EVENTS_DMA_RX_BUSERROR_BUSERROR_Generated: any = '0x1UL'
+export const SPIM_EVENTS_DMA_RX_MATCH_MaxCount: any = '4UL'
+export const SPIM_EVENTS_DMA_RX_MATCH_MaxIndex: any = '3UL'
+export const SPIM_EVENTS_DMA_RX_MATCH_MinIndex: any = '0UL'
+export const SPIM_EVENTS_DMA_RX_MATCH_ResetValue: any = '0x00000000UL'
+export const SPIM_EVENTS_DMA_RX_MATCH_MATCH_Pos: any = '0UL'
+export const SPIM_EVENTS_DMA_RX_MATCH_MATCH_Msk: any = '0x1UL << SPIM_EVENTS_DMA_RX_MATCH_MATCH_Pos'
+export const SPIM_EVENTS_DMA_RX_MATCH_MATCH_Min: any = '0x0UL'
+export const SPIM_EVENTS_DMA_RX_MATCH_MATCH_Max: any = '0x1UL'
+export const SPIM_EVENTS_DMA_RX_MATCH_MATCH_NotGenerated: any = '0x0UL'
+export const SPIM_EVENTS_DMA_RX_MATCH_MATCH_Generated: any = '0x1UL'
+export const SPIM_EVENTS_DMA_TX_END_ResetValue: any = '0x00000000UL'
+export const SPIM_EVENTS_DMA_TX_END_END_Pos: any = '0UL'
+export const SPIM_EVENTS_DMA_TX_END_END_Msk: any = '0x1UL << SPIM_EVENTS_DMA_TX_END_END_Pos'
+export const SPIM_EVENTS_DMA_TX_END_END_Min: any = '0x0UL'
+export const SPIM_EVENTS_DMA_TX_END_END_Max: any = '0x1UL'
+export const SPIM_EVENTS_DMA_TX_END_END_NotGenerated: any = '0x0UL'
+export const SPIM_EVENTS_DMA_TX_END_END_Generated: any = '0x1UL'
+export const SPIM_EVENTS_DMA_TX_READY_ResetValue: any = '0x00000000UL'
+export const SPIM_EVENTS_DMA_TX_READY_READY_Pos: any = '0UL'
+export const SPIM_EVENTS_DMA_TX_READY_READY_Msk: any = '0x1UL << SPIM_EVENTS_DMA_TX_READY_READY_Pos'
+export const SPIM_EVENTS_DMA_TX_READY_READY_Min: any = '0x0UL'
+export const SPIM_EVENTS_DMA_TX_READY_READY_Max: any = '0x1UL'
+export const SPIM_EVENTS_DMA_TX_READY_READY_NotGenerated: any = '0x0UL'
+export const SPIM_EVENTS_DMA_TX_READY_READY_Generated: any = '0x1UL'
+export const SPIM_EVENTS_DMA_TX_BUSERROR_ResetValue: any = '0x00000000UL'
+export const SPIM_EVENTS_DMA_TX_BUSERROR_BUSERROR_Pos: any = '0UL'
+export const SPIM_EVENTS_DMA_TX_BUSERROR_BUSERROR_Msk: any = '0x1UL << SPIM_EVENTS_DMA_TX_BUSERROR_BUSERROR_Pos'
+export const SPIM_EVENTS_DMA_TX_BUSERROR_BUSERROR_Min: any = '0x0UL'
+export const SPIM_EVENTS_DMA_TX_BUSERROR_BUSERROR_Max: any = '0x1UL'
+export const SPIM_EVENTS_DMA_TX_BUSERROR_BUSERROR_NotGenerated: any = '0x0UL'
+export const SPIM_EVENTS_DMA_TX_BUSERROR_BUSERROR_Generated: any = '0x1UL'
+export const SPIM_PUBLISH_DMA_RX_END_ResetValue: any = '0x00000000UL'
+export const SPIM_PUBLISH_DMA_RX_END_CHIDX_Pos: any = '0UL'
+export const SPIM_PUBLISH_DMA_RX_END_CHIDX_Msk: any = '0xFFUL << SPIM_PUBLISH_DMA_RX_END_CHIDX_Pos'
+export const SPIM_PUBLISH_DMA_RX_END_CHIDX_Min: any = '0x00UL'
+export const SPIM_PUBLISH_DMA_RX_END_CHIDX_Max: any = '0xFFUL'
+export const SPIM_PUBLISH_DMA_RX_END_EN_Pos: any = '31UL'
+export const SPIM_PUBLISH_DMA_RX_END_EN_Msk: any = '0x1UL << SPIM_PUBLISH_DMA_RX_END_EN_Pos'
+export const SPIM_PUBLISH_DMA_RX_END_EN_Min: any = '0x0UL'
+export const SPIM_PUBLISH_DMA_RX_END_EN_Max: any = '0x1UL'
+export const SPIM_PUBLISH_DMA_RX_END_EN_Disabled: any = '0x0UL'
+export const SPIM_PUBLISH_DMA_RX_END_EN_Enabled: any = '0x1UL'
+export const SPIM_PUBLISH_DMA_RX_READY_ResetValue: any = '0x00000000UL'
+export const SPIM_PUBLISH_DMA_RX_READY_CHIDX_Pos: any = '0UL'
+export const SPIM_PUBLISH_DMA_RX_READY_CHIDX_Msk: any = '0xFFUL << SPIM_PUBLISH_DMA_RX_READY_CHIDX_Pos'
+export const SPIM_PUBLISH_DMA_RX_READY_CHIDX_Min: any = '0x00UL'
+export const SPIM_PUBLISH_DMA_RX_READY_CHIDX_Max: any = '0xFFUL'
+export const SPIM_PUBLISH_DMA_RX_READY_EN_Pos: any = '31UL'
+export const SPIM_PUBLISH_DMA_RX_READY_EN_Msk: any = '0x1UL << SPIM_PUBLISH_DMA_RX_READY_EN_Pos'
+export const SPIM_PUBLISH_DMA_RX_READY_EN_Min: any = '0x0UL'
+export const SPIM_PUBLISH_DMA_RX_READY_EN_Max: any = '0x1UL'
+export const SPIM_PUBLISH_DMA_RX_READY_EN_Disabled: any = '0x0UL'
+export const SPIM_PUBLISH_DMA_RX_READY_EN_Enabled: any = '0x1UL'
+export const SPIM_PUBLISH_DMA_RX_BUSERROR_ResetValue: any = '0x00000000UL'
+export const SPIM_PUBLISH_DMA_RX_BUSERROR_CHIDX_Pos: any = '0UL'
+export const SPIM_PUBLISH_DMA_RX_BUSERROR_CHIDX_Msk: any = '0xFFUL << SPIM_PUBLISH_DMA_RX_BUSERROR_CHIDX_Pos'
+export const SPIM_PUBLISH_DMA_RX_BUSERROR_CHIDX_Min: any = '0x00UL'
+export const SPIM_PUBLISH_DMA_RX_BUSERROR_CHIDX_Max: any = '0xFFUL'
+export const SPIM_PUBLISH_DMA_RX_BUSERROR_EN_Pos: any = '31UL'
+export const SPIM_PUBLISH_DMA_RX_BUSERROR_EN_Msk: any = '0x1UL << SPIM_PUBLISH_DMA_RX_BUSERROR_EN_Pos'
+export const SPIM_PUBLISH_DMA_RX_BUSERROR_EN_Min: any = '0x0UL'
+export const SPIM_PUBLISH_DMA_RX_BUSERROR_EN_Max: any = '0x1UL'
+export const SPIM_PUBLISH_DMA_RX_BUSERROR_EN_Disabled: any = '0x0UL'
+export const SPIM_PUBLISH_DMA_RX_BUSERROR_EN_Enabled: any = '0x1UL'
+export const SPIM_PUBLISH_DMA_RX_MATCH_MaxCount: any = '4UL'
+export const SPIM_PUBLISH_DMA_RX_MATCH_MaxIndex: any = '3UL'
+export const SPIM_PUBLISH_DMA_RX_MATCH_MinIndex: any = '0UL'
+export const SPIM_PUBLISH_DMA_RX_MATCH_ResetValue: any = '0x00000000UL'
+export const SPIM_PUBLISH_DMA_RX_MATCH_CHIDX_Pos: any = '0UL'
+export const SPIM_PUBLISH_DMA_RX_MATCH_CHIDX_Msk: any = '0xFFUL << SPIM_PUBLISH_DMA_RX_MATCH_CHIDX_Pos'
+export const SPIM_PUBLISH_DMA_RX_MATCH_CHIDX_Min: any = '0x00UL'
+export const SPIM_PUBLISH_DMA_RX_MATCH_CHIDX_Max: any = '0xFFUL'
+export const SPIM_PUBLISH_DMA_RX_MATCH_EN_Pos: any = '31UL'
+export const SPIM_PUBLISH_DMA_RX_MATCH_EN_Msk: any = '0x1UL << SPIM_PUBLISH_DMA_RX_MATCH_EN_Pos'
+export const SPIM_PUBLISH_DMA_RX_MATCH_EN_Min: any = '0x0UL'
+export const SPIM_PUBLISH_DMA_RX_MATCH_EN_Max: any = '0x1UL'
+export const SPIM_PUBLISH_DMA_RX_MATCH_EN_Disabled: any = '0x0UL'
+export const SPIM_PUBLISH_DMA_RX_MATCH_EN_Enabled: any = '0x1UL'
+export const SPIM_PUBLISH_DMA_TX_END_ResetValue: any = '0x00000000UL'
+export const SPIM_PUBLISH_DMA_TX_END_CHIDX_Pos: any = '0UL'
+export const SPIM_PUBLISH_DMA_TX_END_CHIDX_Msk: any = '0xFFUL << SPIM_PUBLISH_DMA_TX_END_CHIDX_Pos'
+export const SPIM_PUBLISH_DMA_TX_END_CHIDX_Min: any = '0x00UL'
+export const SPIM_PUBLISH_DMA_TX_END_CHIDX_Max: any = '0xFFUL'
+export const SPIM_PUBLISH_DMA_TX_END_EN_Pos: any = '31UL'
+export const SPIM_PUBLISH_DMA_TX_END_EN_Msk: any = '0x1UL << SPIM_PUBLISH_DMA_TX_END_EN_Pos'
+export const SPIM_PUBLISH_DMA_TX_END_EN_Min: any = '0x0UL'
+export const SPIM_PUBLISH_DMA_TX_END_EN_Max: any = '0x1UL'
+export const SPIM_PUBLISH_DMA_TX_END_EN_Disabled: any = '0x0UL'
+export const SPIM_PUBLISH_DMA_TX_END_EN_Enabled: any = '0x1UL'
+export const SPIM_PUBLISH_DMA_TX_READY_ResetValue: any = '0x00000000UL'
+export const SPIM_PUBLISH_DMA_TX_READY_CHIDX_Pos: any = '0UL'
+export const SPIM_PUBLISH_DMA_TX_READY_CHIDX_Msk: any = '0xFFUL << SPIM_PUBLISH_DMA_TX_READY_CHIDX_Pos'
+export const SPIM_PUBLISH_DMA_TX_READY_CHIDX_Min: any = '0x00UL'
+export const SPIM_PUBLISH_DMA_TX_READY_CHIDX_Max: any = '0xFFUL'
+export const SPIM_PUBLISH_DMA_TX_READY_EN_Pos: any = '31UL'
+export const SPIM_PUBLISH_DMA_TX_READY_EN_Msk: any = '0x1UL << SPIM_PUBLISH_DMA_TX_READY_EN_Pos'
+export const SPIM_PUBLISH_DMA_TX_READY_EN_Min: any = '0x0UL'
+export const SPIM_PUBLISH_DMA_TX_READY_EN_Max: any = '0x1UL'
+export const SPIM_PUBLISH_DMA_TX_READY_EN_Disabled: any = '0x0UL'
+export const SPIM_PUBLISH_DMA_TX_READY_EN_Enabled: any = '0x1UL'
+export const SPIM_PUBLISH_DMA_TX_BUSERROR_ResetValue: any = '0x00000000UL'
+export const SPIM_PUBLISH_DMA_TX_BUSERROR_CHIDX_Pos: any = '0UL'
+export const SPIM_PUBLISH_DMA_TX_BUSERROR_CHIDX_Msk: any = '0xFFUL << SPIM_PUBLISH_DMA_TX_BUSERROR_CHIDX_Pos'
+export const SPIM_PUBLISH_DMA_TX_BUSERROR_CHIDX_Min: any = '0x00UL'
+export const SPIM_PUBLISH_DMA_TX_BUSERROR_CHIDX_Max: any = '0xFFUL'
+export const SPIM_PUBLISH_DMA_TX_BUSERROR_EN_Pos: any = '31UL'
+export const SPIM_PUBLISH_DMA_TX_BUSERROR_EN_Msk: any = '0x1UL << SPIM_PUBLISH_DMA_TX_BUSERROR_EN_Pos'
+export const SPIM_PUBLISH_DMA_TX_BUSERROR_EN_Min: any = '0x0UL'
+export const SPIM_PUBLISH_DMA_TX_BUSERROR_EN_Max: any = '0x1UL'
+export const SPIM_PUBLISH_DMA_TX_BUSERROR_EN_Disabled: any = '0x0UL'
+export const SPIM_PUBLISH_DMA_TX_BUSERROR_EN_Enabled: any = '0x1UL'
+export const SPIM_IFTIMING_RXDELAY_ResetValue: any = '0x00000002UL'
+export const SPIM_IFTIMING_RXDELAY_RXDELAY_Pos: any = '0UL'
+export const SPIM_IFTIMING_RXDELAY_RXDELAY_Msk: any = '0x7UL << SPIM_IFTIMING_RXDELAY_RXDELAY_Pos'
+export const SPIM_IFTIMING_RXDELAY_RXDELAY_Min: any = '0x0UL'
+export const SPIM_IFTIMING_RXDELAY_RXDELAY_Max: any = '0x7UL'
+export const SPIM_IFTIMING_CSNDUR_ResetValue: any = '0x00000002UL'
+export const SPIM_IFTIMING_CSNDUR_CSNDUR_Pos: any = '0UL'
+export const SPIM_IFTIMING_CSNDUR_CSNDUR_Msk: any = '0xFFUL << SPIM_IFTIMING_CSNDUR_CSNDUR_Pos'
+export const SPIM_IFTIMING_CSNDUR_CSNDUR_Min: any = '0x00UL'
+export const SPIM_IFTIMING_CSNDUR_CSNDUR_Max: any = '0xFFUL'
+export const SPIM_PSEL_SCK_ResetValue: any = '0xFFFFFFFFUL'
+export const SPIM_PSEL_SCK_PIN_Pos: any = '0UL'
+export const SPIM_PSEL_SCK_PIN_Msk: any = '0x1FUL << SPIM_PSEL_SCK_PIN_Pos'
+export const SPIM_PSEL_SCK_PIN_Min: any = '0x00UL'
+export const SPIM_PSEL_SCK_PIN_Max: any = '0x1FUL'
+export const SPIM_PSEL_SCK_PORT_Pos: any = '5UL'
+export const SPIM_PSEL_SCK_PORT_Msk: any = '0x7UL << SPIM_PSEL_SCK_PORT_Pos'
+export const SPIM_PSEL_SCK_PORT_Min: any = '0x0UL'
+export const SPIM_PSEL_SCK_PORT_Max: any = '0x7UL'
+export const SPIM_PSEL_SCK_CONNECT_Pos: any = '31UL'
+export const SPIM_PSEL_SCK_CONNECT_Msk: any = '0x1UL << SPIM_PSEL_SCK_CONNECT_Pos'
+export const SPIM_PSEL_SCK_CONNECT_Min: any = '0x0UL'
+export const SPIM_PSEL_SCK_CONNECT_Max: any = '0x1UL'
+export const SPIM_PSEL_SCK_CONNECT_Disconnected: any = '0x1UL'
+export const SPIM_PSEL_SCK_CONNECT_Connected: any = '0x0UL'
+export const SPIM_PSEL_MOSI_ResetValue: any = '0xFFFFFFFFUL'
+export const SPIM_PSEL_MOSI_PIN_Pos: any = '0UL'
+export const SPIM_PSEL_MOSI_PIN_Msk: any = '0x1FUL << SPIM_PSEL_MOSI_PIN_Pos'
+export const SPIM_PSEL_MOSI_PIN_Min: any = '0x00UL'
+export const SPIM_PSEL_MOSI_PIN_Max: any = '0x1FUL'
+export const SPIM_PSEL_MOSI_PORT_Pos: any = '5UL'
+export const SPIM_PSEL_MOSI_PORT_Msk: any = '0x7UL << SPIM_PSEL_MOSI_PORT_Pos'
+export const SPIM_PSEL_MOSI_PORT_Min: any = '0x0UL'
+export const SPIM_PSEL_MOSI_PORT_Max: any = '0x7UL'
+export const SPIM_PSEL_MOSI_CONNECT_Pos: any = '31UL'
+export const SPIM_PSEL_MOSI_CONNECT_Msk: any = '0x1UL << SPIM_PSEL_MOSI_CONNECT_Pos'
+export const SPIM_PSEL_MOSI_CONNECT_Min: any = '0x0UL'
+export const SPIM_PSEL_MOSI_CONNECT_Max: any = '0x1UL'
+export const SPIM_PSEL_MOSI_CONNECT_Disconnected: any = '0x1UL'
+export const SPIM_PSEL_MOSI_CONNECT_Connected: any = '0x0UL'
+export const SPIM_PSEL_MISO_ResetValue: any = '0xFFFFFFFFUL'
+export const SPIM_PSEL_MISO_PIN_Pos: any = '0UL'
+export const SPIM_PSEL_MISO_PIN_Msk: any = '0x1FUL << SPIM_PSEL_MISO_PIN_Pos'
+export const SPIM_PSEL_MISO_PIN_Min: any = '0x00UL'
+export const SPIM_PSEL_MISO_PIN_Max: any = '0x1FUL'
+export const SPIM_PSEL_MISO_PORT_Pos: any = '5UL'
+export const SPIM_PSEL_MISO_PORT_Msk: any = '0x7UL << SPIM_PSEL_MISO_PORT_Pos'
+export const SPIM_PSEL_MISO_PORT_Min: any = '0x0UL'
+export const SPIM_PSEL_MISO_PORT_Max: any = '0x7UL'
+export const SPIM_PSEL_MISO_CONNECT_Pos: any = '31UL'
+export const SPIM_PSEL_MISO_CONNECT_Msk: any = '0x1UL << SPIM_PSEL_MISO_CONNECT_Pos'
+export const SPIM_PSEL_MISO_CONNECT_Min: any = '0x0UL'
+export const SPIM_PSEL_MISO_CONNECT_Max: any = '0x1UL'
+export const SPIM_PSEL_MISO_CONNECT_Disconnected: any = '0x1UL'
+export const SPIM_PSEL_MISO_CONNECT_Connected: any = '0x0UL'
+export const SPIM_PSEL_DCX_ResetValue: any = '0xFFFFFFFFUL'
+export const SPIM_PSEL_DCX_PIN_Pos: any = '0UL'
+export const SPIM_PSEL_DCX_PIN_Msk: any = '0x1FUL << SPIM_PSEL_DCX_PIN_Pos'
+export const SPIM_PSEL_DCX_PIN_Min: any = '0x00UL'
+export const SPIM_PSEL_DCX_PIN_Max: any = '0x1FUL'
+export const SPIM_PSEL_DCX_PORT_Pos: any = '5UL'
+export const SPIM_PSEL_DCX_PORT_Msk: any = '0x7UL << SPIM_PSEL_DCX_PORT_Pos'
+export const SPIM_PSEL_DCX_PORT_Min: any = '0x0UL'
+export const SPIM_PSEL_DCX_PORT_Max: any = '0x7UL'
+export const SPIM_PSEL_DCX_CONNECT_Pos: any = '31UL'
+export const SPIM_PSEL_DCX_CONNECT_Msk: any = '0x1UL << SPIM_PSEL_DCX_CONNECT_Pos'
+export const SPIM_PSEL_DCX_CONNECT_Min: any = '0x0UL'
+export const SPIM_PSEL_DCX_CONNECT_Max: any = '0x1UL'
+export const SPIM_PSEL_DCX_CONNECT_Disconnected: any = '0x1UL'
+export const SPIM_PSEL_DCX_CONNECT_Connected: any = '0x0UL'
+export const SPIM_PSEL_CSN_ResetValue: any = '0xFFFFFFFFUL'
+export const SPIM_PSEL_CSN_PIN_Pos: any = '0UL'
+export const SPIM_PSEL_CSN_PIN_Msk: any = '0x1FUL << SPIM_PSEL_CSN_PIN_Pos'
+export const SPIM_PSEL_CSN_PIN_Min: any = '0x00UL'
+export const SPIM_PSEL_CSN_PIN_Max: any = '0x1FUL'
+export const SPIM_PSEL_CSN_PORT_Pos: any = '5UL'
+export const SPIM_PSEL_CSN_PORT_Msk: any = '0x7UL << SPIM_PSEL_CSN_PORT_Pos'
+export const SPIM_PSEL_CSN_PORT_Min: any = '0x0UL'
+export const SPIM_PSEL_CSN_PORT_Max: any = '0x7UL'
+export const SPIM_PSEL_CSN_CONNECT_Pos: any = '31UL'
+export const SPIM_PSEL_CSN_CONNECT_Msk: any = '0x1UL << SPIM_PSEL_CSN_CONNECT_Pos'
+export const SPIM_PSEL_CSN_CONNECT_Min: any = '0x0UL'
+export const SPIM_PSEL_CSN_CONNECT_Max: any = '0x1UL'
+export const SPIM_PSEL_CSN_CONNECT_Disconnected: any = '0x1UL'
+export const SPIM_PSEL_CSN_CONNECT_Connected: any = '0x0UL'
+export const SPIM_DMA_RX_MATCH_CONFIG_ResetValue: any = '0x00000000UL'
+export const SPIM_DMA_RX_MATCH_CONFIG_ENABLE0_Pos: any = '0UL'
+export const SPIM_DMA_RX_MATCH_CONFIG_ENABLE0_Msk: any = '0x1UL << SPIM_DMA_RX_MATCH_CONFIG_ENABLE0_Pos'
+export const SPIM_DMA_RX_MATCH_CONFIG_ENABLE0_Min: any = '0x0UL'
+export const SPIM_DMA_RX_MATCH_CONFIG_ENABLE0_Max: any = '0x1UL'
+export const SPIM_DMA_RX_MATCH_CONFIG_ENABLE0_Disabled: any = '0x0UL'
+export const SPIM_DMA_RX_MATCH_CONFIG_ENABLE0_Enabled: any = '0x1UL'
+export const SPIM_DMA_RX_MATCH_CONFIG_ENABLE1_Pos: any = '1UL'
+export const SPIM_DMA_RX_MATCH_CONFIG_ENABLE1_Msk: any = '0x1UL << SPIM_DMA_RX_MATCH_CONFIG_ENABLE1_Pos'
+export const SPIM_DMA_RX_MATCH_CONFIG_ENABLE1_Min: any = '0x0UL'
+export const SPIM_DMA_RX_MATCH_CONFIG_ENABLE1_Max: any = '0x1UL'
+export const SPIM_DMA_RX_MATCH_CONFIG_ENABLE1_Disabled: any = '0x0UL'
+export const SPIM_DMA_RX_MATCH_CONFIG_ENABLE1_Enabled: any = '0x1UL'
+export const SPIM_DMA_RX_MATCH_CONFIG_ENABLE2_Pos: any = '2UL'
+export const SPIM_DMA_RX_MATCH_CONFIG_ENABLE2_Msk: any = '0x1UL << SPIM_DMA_RX_MATCH_CONFIG_ENABLE2_Pos'
+export const SPIM_DMA_RX_MATCH_CONFIG_ENABLE2_Min: any = '0x0UL'
+export const SPIM_DMA_RX_MATCH_CONFIG_ENABLE2_Max: any = '0x1UL'
+export const SPIM_DMA_RX_MATCH_CONFIG_ENABLE2_Disabled: any = '0x0UL'
+export const SPIM_DMA_RX_MATCH_CONFIG_ENABLE2_Enabled: any = '0x1UL'
+export const SPIM_DMA_RX_MATCH_CONFIG_ENABLE3_Pos: any = '3UL'
+export const SPIM_DMA_RX_MATCH_CONFIG_ENABLE3_Msk: any = '0x1UL << SPIM_DMA_RX_MATCH_CONFIG_ENABLE3_Pos'
+export const SPIM_DMA_RX_MATCH_CONFIG_ENABLE3_Min: any = '0x0UL'
+export const SPIM_DMA_RX_MATCH_CONFIG_ENABLE3_Max: any = '0x1UL'
+export const SPIM_DMA_RX_MATCH_CONFIG_ENABLE3_Disabled: any = '0x0UL'
+export const SPIM_DMA_RX_MATCH_CONFIG_ENABLE3_Enabled: any = '0x1UL'
+export const SPIM_DMA_RX_MATCH_CONFIG_ONESHOT0_Pos: any = '16UL'
+export const SPIM_DMA_RX_MATCH_CONFIG_ONESHOT0_Msk: any = '0x1UL << SPIM_DMA_RX_MATCH_CONFIG_ONESHOT0_Pos'
+export const SPIM_DMA_RX_MATCH_CONFIG_ONESHOT0_Min: any = '0x0UL'
+export const SPIM_DMA_RX_MATCH_CONFIG_ONESHOT0_Max: any = '0x1UL'
+export const SPIM_DMA_RX_MATCH_CONFIG_ONESHOT0_Continuous: any = '0x0UL'
+export const SPIM_DMA_RX_MATCH_CONFIG_ONESHOT0_Oneshot: any = '0x1UL'
+export const SPIM_DMA_RX_MATCH_CONFIG_ONESHOT1_Pos: any = '17UL'
+export const SPIM_DMA_RX_MATCH_CONFIG_ONESHOT1_Msk: any = '0x1UL << SPIM_DMA_RX_MATCH_CONFIG_ONESHOT1_Pos'
+export const SPIM_DMA_RX_MATCH_CONFIG_ONESHOT1_Min: any = '0x0UL'
+export const SPIM_DMA_RX_MATCH_CONFIG_ONESHOT1_Max: any = '0x1UL'
+export const SPIM_DMA_RX_MATCH_CONFIG_ONESHOT1_Continuous: any = '0x0UL'
+export const SPIM_DMA_RX_MATCH_CONFIG_ONESHOT1_Oneshot: any = '0x1UL'
+export const SPIM_DMA_RX_MATCH_CONFIG_ONESHOT2_Pos: any = '18UL'
+export const SPIM_DMA_RX_MATCH_CONFIG_ONESHOT2_Msk: any = '0x1UL << SPIM_DMA_RX_MATCH_CONFIG_ONESHOT2_Pos'
+export const SPIM_DMA_RX_MATCH_CONFIG_ONESHOT2_Min: any = '0x0UL'
+export const SPIM_DMA_RX_MATCH_CONFIG_ONESHOT2_Max: any = '0x1UL'
+export const SPIM_DMA_RX_MATCH_CONFIG_ONESHOT2_Continuous: any = '0x0UL'
+export const SPIM_DMA_RX_MATCH_CONFIG_ONESHOT2_Oneshot: any = '0x1UL'
+export const SPIM_DMA_RX_MATCH_CONFIG_ONESHOT3_Pos: any = '19UL'
+export const SPIM_DMA_RX_MATCH_CONFIG_ONESHOT3_Msk: any = '0x1UL << SPIM_DMA_RX_MATCH_CONFIG_ONESHOT3_Pos'
+export const SPIM_DMA_RX_MATCH_CONFIG_ONESHOT3_Min: any = '0x0UL'
+export const SPIM_DMA_RX_MATCH_CONFIG_ONESHOT3_Max: any = '0x1UL'
+export const SPIM_DMA_RX_MATCH_CONFIG_ONESHOT3_Continuous: any = '0x0UL'
+export const SPIM_DMA_RX_MATCH_CONFIG_ONESHOT3_Oneshot: any = '0x1UL'
+export const SPIM_DMA_RX_MATCH_CANDIDATE_MaxCount: any = '4UL'
+export const SPIM_DMA_RX_MATCH_CANDIDATE_MaxIndex: any = '3UL'
+export const SPIM_DMA_RX_MATCH_CANDIDATE_MinIndex: any = '0UL'
+export const SPIM_DMA_RX_MATCH_CANDIDATE_ResetValue: any = '0x00000000UL'
+export const SPIM_DMA_RX_MATCH_CANDIDATE_DATA_Pos: any = '0UL'
+export const SPIM_DMA_RX_MATCH_CANDIDATE_DATA_Msk: any = '0xFFUL << SPIM_DMA_RX_MATCH_CANDIDATE_DATA_Pos'
+export const SPIM_DMA_RX_PTR_ResetValue: any = '0x20000000UL'
+export const SPIM_DMA_RX_PTR_PTR_Pos: any = '0UL'
+export const SPIM_DMA_RX_PTR_PTR_Msk: any = '0xFFFFFFFFUL << SPIM_DMA_RX_PTR_PTR_Pos'
+export const SPIM_DMA_RX_MAXCNT_ResetValue: any = '0x00000000UL'
+export const SPIM_DMA_RX_MAXCNT_MAXCNT_Pos: any = '0UL'
+export const SPIM_DMA_RX_MAXCNT_MAXCNT_Msk: any = '0xFFFFUL << SPIM_DMA_RX_MAXCNT_MAXCNT_Pos'
+export const SPIM_DMA_RX_MAXCNT_MAXCNT_Min: any = '0x0001UL'
+export const SPIM_DMA_RX_MAXCNT_MAXCNT_Max: any = '0xFFFFUL'
+export const SPIM_DMA_RX_AMOUNT_ResetValue: any = '0x00000000UL'
+export const SPIM_DMA_RX_AMOUNT_AMOUNT_Pos: any = '0UL'
+export const SPIM_DMA_RX_AMOUNT_AMOUNT_Msk: any = '0xFFFFUL << SPIM_DMA_RX_AMOUNT_AMOUNT_Pos'
+export const SPIM_DMA_RX_AMOUNT_AMOUNT_Min: any = '0x0001UL'
+export const SPIM_DMA_RX_AMOUNT_AMOUNT_Max: any = '0xFFFFUL'
+export const SPIM_DMA_RX_LIST_ResetValue: any = '0x00000000UL'
+export const SPIM_DMA_RX_LIST_TYPE_Pos: any = '0UL'
+export const SPIM_DMA_RX_LIST_TYPE_Msk: any = '0x7UL << SPIM_DMA_RX_LIST_TYPE_Pos'
+export const SPIM_DMA_RX_LIST_TYPE_Min: any = '0x0UL'
+export const SPIM_DMA_RX_LIST_TYPE_Max: any = '0x1UL'
+export const SPIM_DMA_RX_LIST_TYPE_Disabled: any = '0x0UL'
+export const SPIM_DMA_RX_LIST_TYPE_ArrayList: any = '0x1UL'
+export const SPIM_DMA_RX_TERMINATEONBUSERROR_ResetValue: any = '0x00000000UL'
+export const SPIM_DMA_RX_TERMINATEONBUSERROR_ENABLE_Pos: any = '0UL'
+export const SPIM_DMA_RX_TERMINATEONBUSERROR_ENABLE_Msk: any = '0x1UL << SPIM_DMA_RX_TERMINATEONBUSERROR_ENABLE_Pos'
+export const SPIM_DMA_RX_TERMINATEONBUSERROR_ENABLE_Min: any = '0x0UL'
+export const SPIM_DMA_RX_TERMINATEONBUSERROR_ENABLE_Max: any = '0x1UL'
+export const SPIM_DMA_RX_TERMINATEONBUSERROR_ENABLE_Disabled: any = '0x0UL'
+export const SPIM_DMA_RX_TERMINATEONBUSERROR_ENABLE_Enabled: any = '0x1UL'
+export const SPIM_DMA_RX_BUSERRORADDRESS_ResetValue: any = '0x00000000UL'
+export const SPIM_DMA_RX_BUSERRORADDRESS_ADDRESS_Pos: any = '0UL'
+export const SPIM_DMA_RX_BUSERRORADDRESS_ADDRESS_Msk: any = '0xFFFFFFFFUL << SPIM_DMA_RX_BUSERRORADDRESS_ADDRESS_Pos'
+export const SPIM_DMA_TX_PTR_ResetValue: any = '0x20000000UL'
+export const SPIM_DMA_TX_PTR_PTR_Pos: any = '0UL'
+export const SPIM_DMA_TX_PTR_PTR_Msk: any = '0xFFFFFFFFUL << SPIM_DMA_TX_PTR_PTR_Pos'
+export const SPIM_DMA_TX_MAXCNT_ResetValue: any = '0x00000000UL'
+export const SPIM_DMA_TX_MAXCNT_MAXCNT_Pos: any = '0UL'
+export const SPIM_DMA_TX_MAXCNT_MAXCNT_Msk: any = '0xFFFFUL << SPIM_DMA_TX_MAXCNT_MAXCNT_Pos'
+export const SPIM_DMA_TX_MAXCNT_MAXCNT_Min: any = '0x0001UL'
+export const SPIM_DMA_TX_MAXCNT_MAXCNT_Max: any = '0xFFFFUL'
+export const SPIM_DMA_TX_AMOUNT_ResetValue: any = '0x00000000UL'
+export const SPIM_DMA_TX_AMOUNT_AMOUNT_Pos: any = '0UL'
+export const SPIM_DMA_TX_AMOUNT_AMOUNT_Msk: any = '0xFFFFUL << SPIM_DMA_TX_AMOUNT_AMOUNT_Pos'
+export const SPIM_DMA_TX_AMOUNT_AMOUNT_Min: any = '0x0001UL'
+export const SPIM_DMA_TX_AMOUNT_AMOUNT_Max: any = '0xFFFFUL'
+export const SPIM_DMA_TX_LIST_ResetValue: any = '0x00000000UL'
+export const SPIM_DMA_TX_LIST_TYPE_Pos: any = '0UL'
+export const SPIM_DMA_TX_LIST_TYPE_Msk: any = '0x7UL << SPIM_DMA_TX_LIST_TYPE_Pos'
+export const SPIM_DMA_TX_LIST_TYPE_Min: any = '0x0UL'
+export const SPIM_DMA_TX_LIST_TYPE_Max: any = '0x1UL'
+export const SPIM_DMA_TX_LIST_TYPE_Disabled: any = '0x0UL'
+export const SPIM_DMA_TX_LIST_TYPE_ArrayList: any = '0x1UL'
+export const SPIM_DMA_TX_TERMINATEONBUSERROR_ResetValue: any = '0x00000000UL'
+export const SPIM_DMA_TX_TERMINATEONBUSERROR_ENABLE_Pos: any = '0UL'
+export const SPIM_DMA_TX_TERMINATEONBUSERROR_ENABLE_Msk: any = '0x1UL << SPIM_DMA_TX_TERMINATEONBUSERROR_ENABLE_Pos'
+export const SPIM_DMA_TX_TERMINATEONBUSERROR_ENABLE_Min: any = '0x0UL'
+export const SPIM_DMA_TX_TERMINATEONBUSERROR_ENABLE_Max: any = '0x1UL'
+export const SPIM_DMA_TX_TERMINATEONBUSERROR_ENABLE_Disabled: any = '0x0UL'
+export const SPIM_DMA_TX_TERMINATEONBUSERROR_ENABLE_Enabled: any = '0x1UL'
+export const SPIM_DMA_TX_BUSERRORADDRESS_ResetValue: any = '0x00000000UL'
+export const SPIM_DMA_TX_BUSERRORADDRESS_ADDRESS_Pos: any = '0UL'
+export const SPIM_DMA_TX_BUSERRORADDRESS_ADDRESS_Msk: any = '0xFFFFFFFFUL << SPIM_DMA_TX_BUSERRORADDRESS_ADDRESS_Pos'
+export const SPIM_TASKS_START_ResetValue: any = '0x00000000UL'
+export const SPIM_TASKS_START_TASKS_START_Pos: any = '0UL'
+export const SPIM_TASKS_START_TASKS_START_Msk: any = '0x1UL << SPIM_TASKS_START_TASKS_START_Pos'
+export const SPIM_TASKS_START_TASKS_START_Min: any = '0x1UL'
+export const SPIM_TASKS_START_TASKS_START_Max: any = '0x1UL'
+export const SPIM_TASKS_START_TASKS_START_Trigger: any = '0x1UL'
+export const SPIM_TASKS_STOP_ResetValue: any = '0x00000000UL'
+export const SPIM_TASKS_STOP_TASKS_STOP_Pos: any = '0UL'
+export const SPIM_TASKS_STOP_TASKS_STOP_Msk: any = '0x1UL << SPIM_TASKS_STOP_TASKS_STOP_Pos'
+export const SPIM_TASKS_STOP_TASKS_STOP_Min: any = '0x1UL'
+export const SPIM_TASKS_STOP_TASKS_STOP_Max: any = '0x1UL'
+export const SPIM_TASKS_STOP_TASKS_STOP_Trigger: any = '0x1UL'
+export const SPIM_TASKS_SUSPEND_ResetValue: any = '0x00000000UL'
+export const SPIM_TASKS_SUSPEND_TASKS_SUSPEND_Pos: any = '0UL'
+export const SPIM_TASKS_SUSPEND_TASKS_SUSPEND_Msk: any = '0x1UL << SPIM_TASKS_SUSPEND_TASKS_SUSPEND_Pos'
+export const SPIM_TASKS_SUSPEND_TASKS_SUSPEND_Min: any = '0x1UL'
+export const SPIM_TASKS_SUSPEND_TASKS_SUSPEND_Max: any = '0x1UL'
+export const SPIM_TASKS_SUSPEND_TASKS_SUSPEND_Trigger: any = '0x1UL'
+export const SPIM_TASKS_RESUME_ResetValue: any = '0x00000000UL'
+export const SPIM_TASKS_RESUME_TASKS_RESUME_Pos: any = '0UL'
+export const SPIM_TASKS_RESUME_TASKS_RESUME_Msk: any = '0x1UL << SPIM_TASKS_RESUME_TASKS_RESUME_Pos'
+export const SPIM_TASKS_RESUME_TASKS_RESUME_Min: any = '0x1UL'
+export const SPIM_TASKS_RESUME_TASKS_RESUME_Max: any = '0x1UL'
+export const SPIM_TASKS_RESUME_TASKS_RESUME_Trigger: any = '0x1UL'
+export const SPIM_SUBSCRIBE_START_ResetValue: any = '0x00000000UL'
+export const SPIM_SUBSCRIBE_START_CHIDX_Pos: any = '0UL'
+export const SPIM_SUBSCRIBE_START_CHIDX_Msk: any = '0xFFUL << SPIM_SUBSCRIBE_START_CHIDX_Pos'
+export const SPIM_SUBSCRIBE_START_CHIDX_Min: any = '0x00UL'
+export const SPIM_SUBSCRIBE_START_CHIDX_Max: any = '0xFFUL'
+export const SPIM_SUBSCRIBE_START_EN_Pos: any = '31UL'
+export const SPIM_SUBSCRIBE_START_EN_Msk: any = '0x1UL << SPIM_SUBSCRIBE_START_EN_Pos'
+export const SPIM_SUBSCRIBE_START_EN_Min: any = '0x0UL'
+export const SPIM_SUBSCRIBE_START_EN_Max: any = '0x1UL'
+export const SPIM_SUBSCRIBE_START_EN_Disabled: any = '0x0UL'
+export const SPIM_SUBSCRIBE_START_EN_Enabled: any = '0x1UL'
+export const SPIM_SUBSCRIBE_STOP_ResetValue: any = '0x00000000UL'
+export const SPIM_SUBSCRIBE_STOP_CHIDX_Pos: any = '0UL'
+export const SPIM_SUBSCRIBE_STOP_CHIDX_Msk: any = '0xFFUL << SPIM_SUBSCRIBE_STOP_CHIDX_Pos'
+export const SPIM_SUBSCRIBE_STOP_CHIDX_Min: any = '0x00UL'
+export const SPIM_SUBSCRIBE_STOP_CHIDX_Max: any = '0xFFUL'
+export const SPIM_SUBSCRIBE_STOP_EN_Pos: any = '31UL'
+export const SPIM_SUBSCRIBE_STOP_EN_Msk: any = '0x1UL << SPIM_SUBSCRIBE_STOP_EN_Pos'
+export const SPIM_SUBSCRIBE_STOP_EN_Min: any = '0x0UL'
+export const SPIM_SUBSCRIBE_STOP_EN_Max: any = '0x1UL'
+export const SPIM_SUBSCRIBE_STOP_EN_Disabled: any = '0x0UL'
+export const SPIM_SUBSCRIBE_STOP_EN_Enabled: any = '0x1UL'
+export const SPIM_SUBSCRIBE_SUSPEND_ResetValue: any = '0x00000000UL'
+export const SPIM_SUBSCRIBE_SUSPEND_CHIDX_Pos: any = '0UL'
+export const SPIM_SUBSCRIBE_SUSPEND_CHIDX_Msk: any = '0xFFUL << SPIM_SUBSCRIBE_SUSPEND_CHIDX_Pos'
+export const SPIM_SUBSCRIBE_SUSPEND_CHIDX_Min: any = '0x00UL'
+export const SPIM_SUBSCRIBE_SUSPEND_CHIDX_Max: any = '0xFFUL'
+export const SPIM_SUBSCRIBE_SUSPEND_EN_Pos: any = '31UL'
+export const SPIM_SUBSCRIBE_SUSPEND_EN_Msk: any = '0x1UL << SPIM_SUBSCRIBE_SUSPEND_EN_Pos'
+export const SPIM_SUBSCRIBE_SUSPEND_EN_Min: any = '0x0UL'
+export const SPIM_SUBSCRIBE_SUSPEND_EN_Max: any = '0x1UL'
+export const SPIM_SUBSCRIBE_SUSPEND_EN_Disabled: any = '0x0UL'
+export const SPIM_SUBSCRIBE_SUSPEND_EN_Enabled: any = '0x1UL'
+export const SPIM_SUBSCRIBE_RESUME_ResetValue: any = '0x00000000UL'
+export const SPIM_SUBSCRIBE_RESUME_CHIDX_Pos: any = '0UL'
+export const SPIM_SUBSCRIBE_RESUME_CHIDX_Msk: any = '0xFFUL << SPIM_SUBSCRIBE_RESUME_CHIDX_Pos'
+export const SPIM_SUBSCRIBE_RESUME_CHIDX_Min: any = '0x00UL'
+export const SPIM_SUBSCRIBE_RESUME_CHIDX_Max: any = '0xFFUL'
+export const SPIM_SUBSCRIBE_RESUME_EN_Pos: any = '31UL'
+export const SPIM_SUBSCRIBE_RESUME_EN_Msk: any = '0x1UL << SPIM_SUBSCRIBE_RESUME_EN_Pos'
+export const SPIM_SUBSCRIBE_RESUME_EN_Min: any = '0x0UL'
+export const SPIM_SUBSCRIBE_RESUME_EN_Max: any = '0x1UL'
+export const SPIM_SUBSCRIBE_RESUME_EN_Disabled: any = '0x0UL'
+export const SPIM_SUBSCRIBE_RESUME_EN_Enabled: any = '0x1UL'
+export const SPIM_EVENTS_STARTED_ResetValue: any = '0x00000000UL'
+export const SPIM_EVENTS_STARTED_EVENTS_STARTED_Pos: any = '0UL'
+export const SPIM_EVENTS_STARTED_EVENTS_STARTED_Msk: any = '0x1UL << SPIM_EVENTS_STARTED_EVENTS_STARTED_Pos'
+export const SPIM_EVENTS_STARTED_EVENTS_STARTED_Min: any = '0x0UL'
+export const SPIM_EVENTS_STARTED_EVENTS_STARTED_Max: any = '0x1UL'
+export const SPIM_EVENTS_STARTED_EVENTS_STARTED_NotGenerated: any = '0x0UL'
+export const SPIM_EVENTS_STARTED_EVENTS_STARTED_Generated: any = '0x1UL'
+export const SPIM_EVENTS_STOPPED_ResetValue: any = '0x00000000UL'
+export const SPIM_EVENTS_STOPPED_EVENTS_STOPPED_Pos: any = '0UL'
+export const SPIM_EVENTS_STOPPED_EVENTS_STOPPED_Msk: any = '0x1UL << SPIM_EVENTS_STOPPED_EVENTS_STOPPED_Pos'
+export const SPIM_EVENTS_STOPPED_EVENTS_STOPPED_Min: any = '0x0UL'
+export const SPIM_EVENTS_STOPPED_EVENTS_STOPPED_Max: any = '0x1UL'
+export const SPIM_EVENTS_STOPPED_EVENTS_STOPPED_NotGenerated: any = '0x0UL'
+export const SPIM_EVENTS_STOPPED_EVENTS_STOPPED_Generated: any = '0x1UL'
+export const SPIM_EVENTS_END_ResetValue: any = '0x00000000UL'
+export const SPIM_EVENTS_END_EVENTS_END_Pos: any = '0UL'
+export const SPIM_EVENTS_END_EVENTS_END_Msk: any = '0x1UL << SPIM_EVENTS_END_EVENTS_END_Pos'
+export const SPIM_EVENTS_END_EVENTS_END_Min: any = '0x0UL'
+export const SPIM_EVENTS_END_EVENTS_END_Max: any = '0x1UL'
+export const SPIM_EVENTS_END_EVENTS_END_NotGenerated: any = '0x0UL'
+export const SPIM_EVENTS_END_EVENTS_END_Generated: any = '0x1UL'
+export const SPIM_PUBLISH_STARTED_ResetValue: any = '0x00000000UL'
+export const SPIM_PUBLISH_STARTED_CHIDX_Pos: any = '0UL'
+export const SPIM_PUBLISH_STARTED_CHIDX_Msk: any = '0xFFUL << SPIM_PUBLISH_STARTED_CHIDX_Pos'
+export const SPIM_PUBLISH_STARTED_CHIDX_Min: any = '0x00UL'
+export const SPIM_PUBLISH_STARTED_CHIDX_Max: any = '0xFFUL'
+export const SPIM_PUBLISH_STARTED_EN_Pos: any = '31UL'
+export const SPIM_PUBLISH_STARTED_EN_Msk: any = '0x1UL << SPIM_PUBLISH_STARTED_EN_Pos'
+export const SPIM_PUBLISH_STARTED_EN_Min: any = '0x0UL'
+export const SPIM_PUBLISH_STARTED_EN_Max: any = '0x1UL'
+export const SPIM_PUBLISH_STARTED_EN_Disabled: any = '0x0UL'
+export const SPIM_PUBLISH_STARTED_EN_Enabled: any = '0x1UL'
+export const SPIM_PUBLISH_STOPPED_ResetValue: any = '0x00000000UL'
+export const SPIM_PUBLISH_STOPPED_CHIDX_Pos: any = '0UL'
+export const SPIM_PUBLISH_STOPPED_CHIDX_Msk: any = '0xFFUL << SPIM_PUBLISH_STOPPED_CHIDX_Pos'
+export const SPIM_PUBLISH_STOPPED_CHIDX_Min: any = '0x00UL'
+export const SPIM_PUBLISH_STOPPED_CHIDX_Max: any = '0xFFUL'
+export const SPIM_PUBLISH_STOPPED_EN_Pos: any = '31UL'
+export const SPIM_PUBLISH_STOPPED_EN_Msk: any = '0x1UL << SPIM_PUBLISH_STOPPED_EN_Pos'
+export const SPIM_PUBLISH_STOPPED_EN_Min: any = '0x0UL'
+export const SPIM_PUBLISH_STOPPED_EN_Max: any = '0x1UL'
+export const SPIM_PUBLISH_STOPPED_EN_Disabled: any = '0x0UL'
+export const SPIM_PUBLISH_STOPPED_EN_Enabled: any = '0x1UL'
+export const SPIM_PUBLISH_END_ResetValue: any = '0x00000000UL'
+export const SPIM_PUBLISH_END_CHIDX_Pos: any = '0UL'
+export const SPIM_PUBLISH_END_CHIDX_Msk: any = '0xFFUL << SPIM_PUBLISH_END_CHIDX_Pos'
+export const SPIM_PUBLISH_END_CHIDX_Min: any = '0x00UL'
+export const SPIM_PUBLISH_END_CHIDX_Max: any = '0xFFUL'
+export const SPIM_PUBLISH_END_EN_Pos: any = '31UL'
+export const SPIM_PUBLISH_END_EN_Msk: any = '0x1UL << SPIM_PUBLISH_END_EN_Pos'
+export const SPIM_PUBLISH_END_EN_Min: any = '0x0UL'
+export const SPIM_PUBLISH_END_EN_Max: any = '0x1UL'
+export const SPIM_PUBLISH_END_EN_Disabled: any = '0x0UL'
+export const SPIM_PUBLISH_END_EN_Enabled: any = '0x1UL'
+export const SPIM_SHORTS_ResetValue: any = '0x00000000UL'
+export const SPIM_SHORTS_END_START_Pos: any = '17UL'
+export const SPIM_SHORTS_END_START_Msk: any = '0x1UL << SPIM_SHORTS_END_START_Pos'
+export const SPIM_SHORTS_END_START_Min: any = '0x0UL'
+export const SPIM_SHORTS_END_START_Max: any = '0x1UL'
+export const SPIM_SHORTS_END_START_Disabled: any = '0x0UL'
+export const SPIM_SHORTS_END_START_Enabled: any = '0x1UL'
+export const SPIM_SHORTS_DMA_RX_MATCH0_DMA_RX_ENABLEMATCH1_Pos: any = '21UL'
+export const SPIM_SHORTS_DMA_RX_MATCH0_DMA_RX_ENABLEMATCH1_Msk: any = '0x1UL << SPIM_SHORTS_DMA_RX_MATCH0_DMA_RX_ENABLEMATCH1_Pos'
+export const SPIM_SHORTS_DMA_RX_MATCH0_DMA_RX_ENABLEMATCH1_Min: any = '0x0UL'
+export const SPIM_SHORTS_DMA_RX_MATCH0_DMA_RX_ENABLEMATCH1_Max: any = '0x1UL'
+export const SPIM_SHORTS_DMA_RX_MATCH0_DMA_RX_ENABLEMATCH1_Disabled: any = '0x0UL'
+export const SPIM_SHORTS_DMA_RX_MATCH0_DMA_RX_ENABLEMATCH1_Enabled: any = '0x1UL'
+export const SPIM_SHORTS_DMA_RX_MATCH1_DMA_RX_ENABLEMATCH2_Pos: any = '22UL'
+export const SPIM_SHORTS_DMA_RX_MATCH1_DMA_RX_ENABLEMATCH2_Msk: any = '0x1UL << SPIM_SHORTS_DMA_RX_MATCH1_DMA_RX_ENABLEMATCH2_Pos'
+export const SPIM_SHORTS_DMA_RX_MATCH1_DMA_RX_ENABLEMATCH2_Min: any = '0x0UL'
+export const SPIM_SHORTS_DMA_RX_MATCH1_DMA_RX_ENABLEMATCH2_Max: any = '0x1UL'
+export const SPIM_SHORTS_DMA_RX_MATCH1_DMA_RX_ENABLEMATCH2_Disabled: any = '0x0UL'
+export const SPIM_SHORTS_DMA_RX_MATCH1_DMA_RX_ENABLEMATCH2_Enabled: any = '0x1UL'
+export const SPIM_SHORTS_DMA_RX_MATCH2_DMA_RX_ENABLEMATCH3_Pos: any = '23UL'
+export const SPIM_SHORTS_DMA_RX_MATCH2_DMA_RX_ENABLEMATCH3_Msk: any = '0x1UL << SPIM_SHORTS_DMA_RX_MATCH2_DMA_RX_ENABLEMATCH3_Pos'
+export const SPIM_SHORTS_DMA_RX_MATCH2_DMA_RX_ENABLEMATCH3_Min: any = '0x0UL'
+export const SPIM_SHORTS_DMA_RX_MATCH2_DMA_RX_ENABLEMATCH3_Max: any = '0x1UL'
+export const SPIM_SHORTS_DMA_RX_MATCH2_DMA_RX_ENABLEMATCH3_Disabled: any = '0x0UL'
+export const SPIM_SHORTS_DMA_RX_MATCH2_DMA_RX_ENABLEMATCH3_Enabled: any = '0x1UL'
+export const SPIM_SHORTS_DMA_RX_MATCH3_DMA_RX_ENABLEMATCH0_Pos: any = '24UL'
+export const SPIM_SHORTS_DMA_RX_MATCH3_DMA_RX_ENABLEMATCH0_Msk: any = '0x1UL << SPIM_SHORTS_DMA_RX_MATCH3_DMA_RX_ENABLEMATCH0_Pos'
+export const SPIM_SHORTS_DMA_RX_MATCH3_DMA_RX_ENABLEMATCH0_Min: any = '0x0UL'
+export const SPIM_SHORTS_DMA_RX_MATCH3_DMA_RX_ENABLEMATCH0_Max: any = '0x1UL'
+export const SPIM_SHORTS_DMA_RX_MATCH3_DMA_RX_ENABLEMATCH0_Disabled: any = '0x0UL'
+export const SPIM_SHORTS_DMA_RX_MATCH3_DMA_RX_ENABLEMATCH0_Enabled: any = '0x1UL'
+export const SPIM_SHORTS_DMA_RX_MATCH0_DMA_RX_DISABLEMATCH0_Pos: any = '25UL'
+export const SPIM_SHORTS_DMA_RX_MATCH0_DMA_RX_DISABLEMATCH0_Msk: any = '0x1UL << SPIM_SHORTS_DMA_RX_MATCH0_DMA_RX_DISABLEMATCH0_Pos'
+export const SPIM_SHORTS_DMA_RX_MATCH0_DMA_RX_DISABLEMATCH0_Min: any = '0x0UL'
+export const SPIM_SHORTS_DMA_RX_MATCH0_DMA_RX_DISABLEMATCH0_Max: any = '0x1UL'
+export const SPIM_SHORTS_DMA_RX_MATCH0_DMA_RX_DISABLEMATCH0_Disabled: any = '0x0UL'
+export const SPIM_SHORTS_DMA_RX_MATCH0_DMA_RX_DISABLEMATCH0_Enabled: any = '0x1UL'
+export const SPIM_SHORTS_DMA_RX_MATCH1_DMA_RX_DISABLEMATCH1_Pos: any = '26UL'
+export const SPIM_SHORTS_DMA_RX_MATCH1_DMA_RX_DISABLEMATCH1_Msk: any = '0x1UL << SPIM_SHORTS_DMA_RX_MATCH1_DMA_RX_DISABLEMATCH1_Pos'
+export const SPIM_SHORTS_DMA_RX_MATCH1_DMA_RX_DISABLEMATCH1_Min: any = '0x0UL'
+export const SPIM_SHORTS_DMA_RX_MATCH1_DMA_RX_DISABLEMATCH1_Max: any = '0x1UL'
+export const SPIM_SHORTS_DMA_RX_MATCH1_DMA_RX_DISABLEMATCH1_Disabled: any = '0x0UL'
+export const SPIM_SHORTS_DMA_RX_MATCH1_DMA_RX_DISABLEMATCH1_Enabled: any = '0x1UL'
+export const SPIM_SHORTS_DMA_RX_MATCH2_DMA_RX_DISABLEMATCH2_Pos: any = '27UL'
+export const SPIM_SHORTS_DMA_RX_MATCH2_DMA_RX_DISABLEMATCH2_Msk: any = '0x1UL << SPIM_SHORTS_DMA_RX_MATCH2_DMA_RX_DISABLEMATCH2_Pos'
+export const SPIM_SHORTS_DMA_RX_MATCH2_DMA_RX_DISABLEMATCH2_Min: any = '0x0UL'
+export const SPIM_SHORTS_DMA_RX_MATCH2_DMA_RX_DISABLEMATCH2_Max: any = '0x1UL'
+export const SPIM_SHORTS_DMA_RX_MATCH2_DMA_RX_DISABLEMATCH2_Disabled: any = '0x0UL'
+export const SPIM_SHORTS_DMA_RX_MATCH2_DMA_RX_DISABLEMATCH2_Enabled: any = '0x1UL'
+export const SPIM_SHORTS_DMA_RX_MATCH3_DMA_RX_DISABLEMATCH3_Pos: any = '28UL'
+export const SPIM_SHORTS_DMA_RX_MATCH3_DMA_RX_DISABLEMATCH3_Msk: any = '0x1UL << SPIM_SHORTS_DMA_RX_MATCH3_DMA_RX_DISABLEMATCH3_Pos'
+export const SPIM_SHORTS_DMA_RX_MATCH3_DMA_RX_DISABLEMATCH3_Min: any = '0x0UL'
+export const SPIM_SHORTS_DMA_RX_MATCH3_DMA_RX_DISABLEMATCH3_Max: any = '0x1UL'
+export const SPIM_SHORTS_DMA_RX_MATCH3_DMA_RX_DISABLEMATCH3_Disabled: any = '0x0UL'
+export const SPIM_SHORTS_DMA_RX_MATCH3_DMA_RX_DISABLEMATCH3_Enabled: any = '0x1UL'
+export const SPIM_INTENSET_ResetValue: any = '0x00000000UL'
+export const SPIM_INTENSET_STARTED_Pos: any = '0UL'
+export const SPIM_INTENSET_STARTED_Msk: any = '0x1UL << SPIM_INTENSET_STARTED_Pos'
+export const SPIM_INTENSET_STARTED_Min: any = '0x0UL'
+export const SPIM_INTENSET_STARTED_Max: any = '0x1UL'
+export const SPIM_INTENSET_STARTED_Set: any = '0x1UL'
+export const SPIM_INTENSET_STARTED_Disabled: any = '0x0UL'
+export const SPIM_INTENSET_STARTED_Enabled: any = '0x1UL'
+export const SPIM_INTENSET_STOPPED_Pos: any = '1UL'
+export const SPIM_INTENSET_STOPPED_Msk: any = '0x1UL << SPIM_INTENSET_STOPPED_Pos'
+export const SPIM_INTENSET_STOPPED_Min: any = '0x0UL'
+export const SPIM_INTENSET_STOPPED_Max: any = '0x1UL'
+export const SPIM_INTENSET_STOPPED_Set: any = '0x1UL'
+export const SPIM_INTENSET_STOPPED_Disabled: any = '0x0UL'
+export const SPIM_INTENSET_STOPPED_Enabled: any = '0x1UL'
+export const SPIM_INTENSET_END_Pos: any = '2UL'
+export const SPIM_INTENSET_END_Msk: any = '0x1UL << SPIM_INTENSET_END_Pos'
+export const SPIM_INTENSET_END_Min: any = '0x0UL'
+export const SPIM_INTENSET_END_Max: any = '0x1UL'
+export const SPIM_INTENSET_END_Set: any = '0x1UL'
+export const SPIM_INTENSET_END_Disabled: any = '0x0UL'
+export const SPIM_INTENSET_END_Enabled: any = '0x1UL'
+export const SPIM_INTENSET_DMARXEND_Pos: any = '19UL'
+export const SPIM_INTENSET_DMARXEND_Msk: any = '0x1UL << SPIM_INTENSET_DMARXEND_Pos'
+export const SPIM_INTENSET_DMARXEND_Min: any = '0x0UL'
+export const SPIM_INTENSET_DMARXEND_Max: any = '0x1UL'
+export const SPIM_INTENSET_DMARXEND_Set: any = '0x1UL'
+export const SPIM_INTENSET_DMARXEND_Disabled: any = '0x0UL'
+export const SPIM_INTENSET_DMARXEND_Enabled: any = '0x1UL'
+export const SPIM_INTENSET_DMARXREADY_Pos: any = '20UL'
+export const SPIM_INTENSET_DMARXREADY_Msk: any = '0x1UL << SPIM_INTENSET_DMARXREADY_Pos'
+export const SPIM_INTENSET_DMARXREADY_Min: any = '0x0UL'
+export const SPIM_INTENSET_DMARXREADY_Max: any = '0x1UL'
+export const SPIM_INTENSET_DMARXREADY_Set: any = '0x1UL'
+export const SPIM_INTENSET_DMARXREADY_Disabled: any = '0x0UL'
+export const SPIM_INTENSET_DMARXREADY_Enabled: any = '0x1UL'
+export const SPIM_INTENSET_DMARXBUSERROR_Pos: any = '21UL'
+export const SPIM_INTENSET_DMARXBUSERROR_Msk: any = '0x1UL << SPIM_INTENSET_DMARXBUSERROR_Pos'
+export const SPIM_INTENSET_DMARXBUSERROR_Min: any = '0x0UL'
+export const SPIM_INTENSET_DMARXBUSERROR_Max: any = '0x1UL'
+export const SPIM_INTENSET_DMARXBUSERROR_Set: any = '0x1UL'
+export const SPIM_INTENSET_DMARXBUSERROR_Disabled: any = '0x0UL'
+export const SPIM_INTENSET_DMARXBUSERROR_Enabled: any = '0x1UL'
+export const SPIM_INTENSET_DMARXMATCH0_Pos: any = '22UL'
+export const SPIM_INTENSET_DMARXMATCH0_Msk: any = '0x1UL << SPIM_INTENSET_DMARXMATCH0_Pos'
+export const SPIM_INTENSET_DMARXMATCH0_Min: any = '0x0UL'
+export const SPIM_INTENSET_DMARXMATCH0_Max: any = '0x1UL'
+export const SPIM_INTENSET_DMARXMATCH0_Set: any = '0x1UL'
+export const SPIM_INTENSET_DMARXMATCH0_Disabled: any = '0x0UL'
+export const SPIM_INTENSET_DMARXMATCH0_Enabled: any = '0x1UL'
+export const SPIM_INTENSET_DMARXMATCH1_Pos: any = '23UL'
+export const SPIM_INTENSET_DMARXMATCH1_Msk: any = '0x1UL << SPIM_INTENSET_DMARXMATCH1_Pos'
+export const SPIM_INTENSET_DMARXMATCH1_Min: any = '0x0UL'
+export const SPIM_INTENSET_DMARXMATCH1_Max: any = '0x1UL'
+export const SPIM_INTENSET_DMARXMATCH1_Set: any = '0x1UL'
+export const SPIM_INTENSET_DMARXMATCH1_Disabled: any = '0x0UL'
+export const SPIM_INTENSET_DMARXMATCH1_Enabled: any = '0x1UL'
+export const SPIM_INTENSET_DMARXMATCH2_Pos: any = '24UL'
+export const SPIM_INTENSET_DMARXMATCH2_Msk: any = '0x1UL << SPIM_INTENSET_DMARXMATCH2_Pos'
+export const SPIM_INTENSET_DMARXMATCH2_Min: any = '0x0UL'
+export const SPIM_INTENSET_DMARXMATCH2_Max: any = '0x1UL'
+export const SPIM_INTENSET_DMARXMATCH2_Set: any = '0x1UL'
+export const SPIM_INTENSET_DMARXMATCH2_Disabled: any = '0x0UL'
+export const SPIM_INTENSET_DMARXMATCH2_Enabled: any = '0x1UL'
+export const SPIM_INTENSET_DMARXMATCH3_Pos: any = '25UL'
+export const SPIM_INTENSET_DMARXMATCH3_Msk: any = '0x1UL << SPIM_INTENSET_DMARXMATCH3_Pos'
+export const SPIM_INTENSET_DMARXMATCH3_Min: any = '0x0UL'
+export const SPIM_INTENSET_DMARXMATCH3_Max: any = '0x1UL'
+export const SPIM_INTENSET_DMARXMATCH3_Set: any = '0x1UL'
+export const SPIM_INTENSET_DMARXMATCH3_Disabled: any = '0x0UL'
+export const SPIM_INTENSET_DMARXMATCH3_Enabled: any = '0x1UL'
+export const SPIM_INTENSET_DMATXEND_Pos: any = '26UL'
+export const SPIM_INTENSET_DMATXEND_Msk: any = '0x1UL << SPIM_INTENSET_DMATXEND_Pos'
+export const SPIM_INTENSET_DMATXEND_Min: any = '0x0UL'
+export const SPIM_INTENSET_DMATXEND_Max: any = '0x1UL'
+export const SPIM_INTENSET_DMATXEND_Set: any = '0x1UL'
+export const SPIM_INTENSET_DMATXEND_Disabled: any = '0x0UL'
+export const SPIM_INTENSET_DMATXEND_Enabled: any = '0x1UL'
+export const SPIM_INTENSET_DMATXREADY_Pos: any = '27UL'
+export const SPIM_INTENSET_DMATXREADY_Msk: any = '0x1UL << SPIM_INTENSET_DMATXREADY_Pos'
+export const SPIM_INTENSET_DMATXREADY_Min: any = '0x0UL'
+export const SPIM_INTENSET_DMATXREADY_Max: any = '0x1UL'
+export const SPIM_INTENSET_DMATXREADY_Set: any = '0x1UL'
+export const SPIM_INTENSET_DMATXREADY_Disabled: any = '0x0UL'
+export const SPIM_INTENSET_DMATXREADY_Enabled: any = '0x1UL'
+export const SPIM_INTENSET_DMATXBUSERROR_Pos: any = '28UL'
+export const SPIM_INTENSET_DMATXBUSERROR_Msk: any = '0x1UL << SPIM_INTENSET_DMATXBUSERROR_Pos'
+export const SPIM_INTENSET_DMATXBUSERROR_Min: any = '0x0UL'
+export const SPIM_INTENSET_DMATXBUSERROR_Max: any = '0x1UL'
+export const SPIM_INTENSET_DMATXBUSERROR_Set: any = '0x1UL'
+export const SPIM_INTENSET_DMATXBUSERROR_Disabled: any = '0x0UL'
+export const SPIM_INTENSET_DMATXBUSERROR_Enabled: any = '0x1UL'
+export const SPIM_INTENCLR_ResetValue: any = '0x00000000UL'
+export const SPIM_INTENCLR_STARTED_Pos: any = '0UL'
+export const SPIM_INTENCLR_STARTED_Msk: any = '0x1UL << SPIM_INTENCLR_STARTED_Pos'
+export const SPIM_INTENCLR_STARTED_Min: any = '0x0UL'
+export const SPIM_INTENCLR_STARTED_Max: any = '0x1UL'
+export const SPIM_INTENCLR_STARTED_Clear: any = '0x1UL'
+export const SPIM_INTENCLR_STARTED_Disabled: any = '0x0UL'
+export const SPIM_INTENCLR_STARTED_Enabled: any = '0x1UL'
+export const SPIM_INTENCLR_STOPPED_Pos: any = '1UL'
+export const SPIM_INTENCLR_STOPPED_Msk: any = '0x1UL << SPIM_INTENCLR_STOPPED_Pos'
+export const SPIM_INTENCLR_STOPPED_Min: any = '0x0UL'
+export const SPIM_INTENCLR_STOPPED_Max: any = '0x1UL'
+export const SPIM_INTENCLR_STOPPED_Clear: any = '0x1UL'
+export const SPIM_INTENCLR_STOPPED_Disabled: any = '0x0UL'
+export const SPIM_INTENCLR_STOPPED_Enabled: any = '0x1UL'
+export const SPIM_INTENCLR_END_Pos: any = '2UL'
+export const SPIM_INTENCLR_END_Msk: any = '0x1UL << SPIM_INTENCLR_END_Pos'
+export const SPIM_INTENCLR_END_Min: any = '0x0UL'
+export const SPIM_INTENCLR_END_Max: any = '0x1UL'
+export const SPIM_INTENCLR_END_Clear: any = '0x1UL'
+export const SPIM_INTENCLR_END_Disabled: any = '0x0UL'
+export const SPIM_INTENCLR_END_Enabled: any = '0x1UL'
+export const SPIM_INTENCLR_DMARXEND_Pos: any = '19UL'
+export const SPIM_INTENCLR_DMARXEND_Msk: any = '0x1UL << SPIM_INTENCLR_DMARXEND_Pos'
+export const SPIM_INTENCLR_DMARXEND_Min: any = '0x0UL'
+export const SPIM_INTENCLR_DMARXEND_Max: any = '0x1UL'
+export const SPIM_INTENCLR_DMARXEND_Clear: any = '0x1UL'
+export const SPIM_INTENCLR_DMARXEND_Disabled: any = '0x0UL'
+export const SPIM_INTENCLR_DMARXEND_Enabled: any = '0x1UL'
+export const SPIM_INTENCLR_DMARXREADY_Pos: any = '20UL'
+export const SPIM_INTENCLR_DMARXREADY_Msk: any = '0x1UL << SPIM_INTENCLR_DMARXREADY_Pos'
+export const SPIM_INTENCLR_DMARXREADY_Min: any = '0x0UL'
+export const SPIM_INTENCLR_DMARXREADY_Max: any = '0x1UL'
+export const SPIM_INTENCLR_DMARXREADY_Clear: any = '0x1UL'
+export const SPIM_INTENCLR_DMARXREADY_Disabled: any = '0x0UL'
+export const SPIM_INTENCLR_DMARXREADY_Enabled: any = '0x1UL'
+export const SPIM_INTENCLR_DMARXBUSERROR_Pos: any = '21UL'
+export const SPIM_INTENCLR_DMARXBUSERROR_Msk: any = '0x1UL << SPIM_INTENCLR_DMARXBUSERROR_Pos'
+export const SPIM_INTENCLR_DMARXBUSERROR_Min: any = '0x0UL'
+export const SPIM_INTENCLR_DMARXBUSERROR_Max: any = '0x1UL'
+export const SPIM_INTENCLR_DMARXBUSERROR_Clear: any = '0x1UL'
+export const SPIM_INTENCLR_DMARXBUSERROR_Disabled: any = '0x0UL'
+export const SPIM_INTENCLR_DMARXBUSERROR_Enabled: any = '0x1UL'
+export const SPIM_INTENCLR_DMARXMATCH0_Pos: any = '22UL'
+export const SPIM_INTENCLR_DMARXMATCH0_Msk: any = '0x1UL << SPIM_INTENCLR_DMARXMATCH0_Pos'
+export const SPIM_INTENCLR_DMARXMATCH0_Min: any = '0x0UL'
+export const SPIM_INTENCLR_DMARXMATCH0_Max: any = '0x1UL'
+export const SPIM_INTENCLR_DMARXMATCH0_Clear: any = '0x1UL'
+export const SPIM_INTENCLR_DMARXMATCH0_Disabled: any = '0x0UL'
+export const SPIM_INTENCLR_DMARXMATCH0_Enabled: any = '0x1UL'
+export const SPIM_INTENCLR_DMARXMATCH1_Pos: any = '23UL'
+export const SPIM_INTENCLR_DMARXMATCH1_Msk: any = '0x1UL << SPIM_INTENCLR_DMARXMATCH1_Pos'
+export const SPIM_INTENCLR_DMARXMATCH1_Min: any = '0x0UL'
+export const SPIM_INTENCLR_DMARXMATCH1_Max: any = '0x1UL'
+export const SPIM_INTENCLR_DMARXMATCH1_Clear: any = '0x1UL'
+export const SPIM_INTENCLR_DMARXMATCH1_Disabled: any = '0x0UL'
+export const SPIM_INTENCLR_DMARXMATCH1_Enabled: any = '0x1UL'
+export const SPIM_INTENCLR_DMARXMATCH2_Pos: any = '24UL'
+export const SPIM_INTENCLR_DMARXMATCH2_Msk: any = '0x1UL << SPIM_INTENCLR_DMARXMATCH2_Pos'
+export const SPIM_INTENCLR_DMARXMATCH2_Min: any = '0x0UL'
+export const SPIM_INTENCLR_DMARXMATCH2_Max: any = '0x1UL'
+export const SPIM_INTENCLR_DMARXMATCH2_Clear: any = '0x1UL'
+export const SPIM_INTENCLR_DMARXMATCH2_Disabled: any = '0x0UL'
+export const SPIM_INTENCLR_DMARXMATCH2_Enabled: any = '0x1UL'
+export const SPIM_INTENCLR_DMARXMATCH3_Pos: any = '25UL'
+export const SPIM_INTENCLR_DMARXMATCH3_Msk: any = '0x1UL << SPIM_INTENCLR_DMARXMATCH3_Pos'
+export const SPIM_INTENCLR_DMARXMATCH3_Min: any = '0x0UL'
+export const SPIM_INTENCLR_DMARXMATCH3_Max: any = '0x1UL'
+export const SPIM_INTENCLR_DMARXMATCH3_Clear: any = '0x1UL'
+export const SPIM_INTENCLR_DMARXMATCH3_Disabled: any = '0x0UL'
+export const SPIM_INTENCLR_DMARXMATCH3_Enabled: any = '0x1UL'
+export const SPIM_INTENCLR_DMATXEND_Pos: any = '26UL'
+export const SPIM_INTENCLR_DMATXEND_Msk: any = '0x1UL << SPIM_INTENCLR_DMATXEND_Pos'
+export const SPIM_INTENCLR_DMATXEND_Min: any = '0x0UL'
+export const SPIM_INTENCLR_DMATXEND_Max: any = '0x1UL'
+export const SPIM_INTENCLR_DMATXEND_Clear: any = '0x1UL'
+export const SPIM_INTENCLR_DMATXEND_Disabled: any = '0x0UL'
+export const SPIM_INTENCLR_DMATXEND_Enabled: any = '0x1UL'
+export const SPIM_INTENCLR_DMATXREADY_Pos: any = '27UL'
+export const SPIM_INTENCLR_DMATXREADY_Msk: any = '0x1UL << SPIM_INTENCLR_DMATXREADY_Pos'
+export const SPIM_INTENCLR_DMATXREADY_Min: any = '0x0UL'
+export const SPIM_INTENCLR_DMATXREADY_Max: any = '0x1UL'
+export const SPIM_INTENCLR_DMATXREADY_Clear: any = '0x1UL'
+export const SPIM_INTENCLR_DMATXREADY_Disabled: any = '0x0UL'
+export const SPIM_INTENCLR_DMATXREADY_Enabled: any = '0x1UL'
+export const SPIM_INTENCLR_DMATXBUSERROR_Pos: any = '28UL'
+export const SPIM_INTENCLR_DMATXBUSERROR_Msk: any = '0x1UL << SPIM_INTENCLR_DMATXBUSERROR_Pos'
+export const SPIM_INTENCLR_DMATXBUSERROR_Min: any = '0x0UL'
+export const SPIM_INTENCLR_DMATXBUSERROR_Max: any = '0x1UL'
+export const SPIM_INTENCLR_DMATXBUSERROR_Clear: any = '0x1UL'
+export const SPIM_INTENCLR_DMATXBUSERROR_Disabled: any = '0x0UL'
+export const SPIM_INTENCLR_DMATXBUSERROR_Enabled: any = '0x1UL'
+export const SPIM_ENABLE_ResetValue: any = '0x00000000UL'
+export const SPIM_ENABLE_ENABLE_Pos: any = '0UL'
+export const SPIM_ENABLE_ENABLE_Msk: any = '0xFUL << SPIM_ENABLE_ENABLE_Pos'
+export const SPIM_ENABLE_ENABLE_Min: any = '0x0UL'
+export const SPIM_ENABLE_ENABLE_Max: any = '0x7UL'
+export const SPIM_ENABLE_ENABLE_Disabled: any = '0x0UL'
+export const SPIM_ENABLE_ENABLE_Enabled: any = '0x7UL'
+export const SPIM_PRESCALER_ResetValue: any = '0x00000040UL'
+export const SPIM_PRESCALER_DIVISOR_Pos: any = '0UL'
+export const SPIM_PRESCALER_DIVISOR_Msk: any = '0x7FUL << SPIM_PRESCALER_DIVISOR_Pos'
+export const SPIM_PRESCALER_DIVISOR_Min: any = '0x02UL'
+export const SPIM_PRESCALER_DIVISOR_Max: any = '0x7EUL'
+export const SPIM_CONFIG_ResetValue: any = '0x00000000UL'
+export const SPIM_CONFIG_ORDER_Pos: any = '0UL'
+export const SPIM_CONFIG_ORDER_Msk: any = '0x1UL << SPIM_CONFIG_ORDER_Pos'
+export const SPIM_CONFIG_ORDER_Min: any = '0x0UL'
+export const SPIM_CONFIG_ORDER_Max: any = '0x1UL'
+export const SPIM_CONFIG_ORDER_MsbFirst: any = '0x0UL'
+export const SPIM_CONFIG_ORDER_LsbFirst: any = '0x1UL'
+export const SPIM_CONFIG_CPHA_Pos: any = '1UL'
+export const SPIM_CONFIG_CPHA_Msk: any = '0x1UL << SPIM_CONFIG_CPHA_Pos'
+export const SPIM_CONFIG_CPHA_Min: any = '0x0UL'
+export const SPIM_CONFIG_CPHA_Max: any = '0x1UL'
+export const SPIM_CONFIG_CPHA_Leading: any = '0x0UL'
+export const SPIM_CONFIG_CPHA_Trailing: any = '0x1UL'
+export const SPIM_CONFIG_CPOL_Pos: any = '2UL'
+export const SPIM_CONFIG_CPOL_Msk: any = '0x1UL << SPIM_CONFIG_CPOL_Pos'
+export const SPIM_CONFIG_CPOL_Min: any = '0x0UL'
+export const SPIM_CONFIG_CPOL_Max: any = '0x1UL'
+export const SPIM_CONFIG_CPOL_ActiveHigh: any = '0x0UL'
+export const SPIM_CONFIG_CPOL_ActiveLow: any = '0x1UL'
+export const SPIM_DCXCNT_ResetValue: any = '0x00000000UL'
+export const SPIM_DCXCNT_DCXCNT_Pos: any = '0UL'
+export const SPIM_DCXCNT_DCXCNT_Msk: any = '0xFUL << SPIM_DCXCNT_DCXCNT_Pos'
+export const SPIM_DCXCNT_DCXCNT_Min: any = '0x0UL'
+export const SPIM_DCXCNT_DCXCNT_Max: any = '0xFUL'
+export const SPIM_CSNPOL_ResetValue: any = '0x00000000UL'
+export const SPIM_CSNPOL_CSNPOL0_Pos: any = '0UL'
+export const SPIM_CSNPOL_CSNPOL0_Msk: any = '0x1UL << SPIM_CSNPOL_CSNPOL0_Pos'
+export const SPIM_CSNPOL_CSNPOL0_Min: any = '0x0UL'
+export const SPIM_CSNPOL_CSNPOL0_Max: any = '0x1UL'
+export const SPIM_CSNPOL_CSNPOL0_LOW: any = '0x0UL'
+export const SPIM_CSNPOL_CSNPOL0_HIGH: any = '0x1UL'
+export const SPIM_ORC_ResetValue: any = '0x00000000UL'
+export const SPIM_ORC_ORC_Pos: any = '0UL'
+export const SPIM_ORC_ORC_Msk: any = '0xFFUL << SPIM_ORC_ORC_Pos'
 export const TAMPC_ACTIVESHIELD_CHEN_ResetValue: any = '0x00000000UL'
 export const TAMPC_ACTIVESHIELD_CHEN_CH0_Pos: any = '0UL'
 export const TAMPC_ACTIVESHIELD_CHEN_CH0_Msk: any = '0x1UL << TAMPC_ACTIVESHIELD_CHEN_CH0_Pos'
@@ -12374,6 +13348,8 @@ export const RADIO = {} as RADIO_t
 export const RRAMC = {} as RRAMC_t
 export const REGULATORS = {} as REGULATORS_t
 export const RESET = {} as RESET_t
+export const SPIM00 = {} as SPIM_t
+export const SPIM22 = {} as SPIM_t
 export const TAMPC = {} as TAMPC_t
 export const TIMER20 = {} as TIMER_t
 export const UARTE30 = {} as UARTE_t
@@ -12382,3 +13358,4 @@ export const VPR00 = {} as VPR_t
 // -------- INDICIES -------- //
 
 export const P = [] as GPIO_t[]
+export const SPIM = [] as SPIM_t[]
