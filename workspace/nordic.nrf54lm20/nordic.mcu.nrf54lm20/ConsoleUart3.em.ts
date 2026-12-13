@@ -18,6 +18,7 @@ export namespace em$meta {
 
 //>> ---- em$targ ---- <<//
 
+var stay_on: bool_t = false
 var txd: u8
 
 export function em$startup() {
@@ -36,13 +37,20 @@ export function put(data: u8) {
     flush()
 }
 
+/** Keeps the UARTE powered during sleep, so it can receive */
+export function setStayOn(enable: bool_t) {
+    stay_on = enable
+}
+
 function sleepEnter() {
+    if (stay_on) return
     $R.UARTE30.ENABLE.$$ = $R.UARTE_ENABLE_ENABLE_Disabled
     $R.UARTE30.PSEL.TXD.$$ = ~0
     TxPin.reset()
 }
 
 function sleepLeave() {
+    if (stay_on) return
     $R.UARTE30.PSEL.TXD.$$ = TxPin.pinId()  // UARTE30 can only use port 0, so PSEL = pin number
     $R.UARTE30.BAUDRATE.$$ = $R.UARTE_BAUDRATE_BAUDRATE_Baud115200
     $R.UARTE30.ENABLE.$$ = $R.UARTE_ENABLE_ENABLE_Enabled

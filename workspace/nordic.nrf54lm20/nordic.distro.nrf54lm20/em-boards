@@ -3,6 +3,7 @@ NRF54LM20_DK :
     activeLowLeds:  false
     pins:
         appBut:     0x11A   ## P1.26  Button 0 (active-low, needs pull-up)
+        appIn:      0x007   ## P0.07  UARTE30 RXD <- J-Link virtual COM port
         appLed:     0x116   ## P1.22  LED 0
         appOut:     0x006   ## P0.06  UARTE30 TXD -> J-Link virtual COM port
         sysDbgA:    0x105   ## P1.05  Arduino D8

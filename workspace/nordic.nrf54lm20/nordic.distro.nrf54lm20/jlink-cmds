@@ -1,3 +1,4 @@
+ExitOnError 1
 Device nRF54LM20A_M33
 SelectInterface SWD
 Speed 4000

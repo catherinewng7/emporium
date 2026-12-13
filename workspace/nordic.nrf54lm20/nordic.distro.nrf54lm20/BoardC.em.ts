@@ -8,6 +8,7 @@ import * as ButtonT from '@em.utils/ButtonT.em'
 import * as CacheStats from '@nordic.mcu.nrf54lm20/CacheStats.em'
 import * as Console from '@em.lang/Console.em'
 import * as Common from '@em.mcu/Common.em'
+import * as AppUartRx from '@nordic.mcu.nrf54lm20/ConsoleUartRx3.em'
 import * as ConsoleUart from '@nordic.mcu.nrf54lm20/ConsoleUart3.em'
 import * as Debug from '@em.lang/Debug.em'
 import * as EdgeT from '@nordic.mcu.nrf54lm20/EdgeT.em'
@@ -23,11 +24,12 @@ import * as Rtc from '@nordic.mcu.nrf54lm20/Rtc.em'
 import * as Uptimer from '@em.utils/UptimerRtc.em'
 import * as UsCounter from '@em.arch.arm/UsCounterSystick.em'
 
-export { CacheStats, OneShot }
+export { AppUartRx, CacheStats, OneShot }
 
 export const AppBut = $clone(ButtonT)
 export const AppButEdge = $clone(EdgeT)
 export const AppButPin = $clone(GpioT)
+export const AppInPin = $clone(GpioT)
 export const AppLed = $clone(LedT)
 export const AppLedPin = $clone(GpioT)
 export const AppOutPin = $clone(GpioT)
@@ -42,6 +44,7 @@ export const BRD_DEFAULTS = {
     /** setting applies to {app,com,sys}Led pins */ activeLowLeds: false,
     pins: {
         appBut: <i16>-1,
+        appIn: <i16>-1,
         appLed: <i16>-1,
         appOut: <i16>-1,
         sysDbgA: <i16>-1,
@@ -61,10 +64,12 @@ export function em$configure(): void {
     AppBut.Edge.$$dlg = AppButEdge
     AppButEdge.Pin.$$dlg = AppButPin
     AppButEdge.pin_num.$$val = AppButPin.pin_num.$$val = brd.pins.appBut
+    AppInPin.pin_num.$$val = brd.pins.appIn
     AppLed.Pin.$$dlg = AppLedPin
     AppLed.active_low.$$val = brd.activeLowLeds
     AppLedPin.pin_num.$$val = brd.pins.appLed
     AppOutPin.pin_num.$$val = brd.pins.appOut
+    AppUartRx.RxPin.$$dlg = AppInPin
     BoardController.Led.$$dlg = SysLed
     // BoardController.ready_delay_usecs.$$dlg = 1_000_000
     BusyWait.scalar.$$val = 26
