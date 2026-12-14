@@ -3,6 +3,8 @@ NRF54LM20_DK :
     activeLowLeds:  false
     pins:
         appBut:     0x11A   ## P1.26  Button 0 (active-low, needs pull-up)
+        appI2cScl:  0x10C   ## P1.12  same pins as Nordic's npm13xx sample
+        appI2cSda:  0x10B   ## P1.11
         appIn:      0x007   ## P0.07  UARTE30 RXD <- J-Link virtual COM port
         appLed:     0x116   ## P1.22  LED 0
         appOut:     0x006   ## P0.06  UARTE30 TXD -> J-Link virtual COM port

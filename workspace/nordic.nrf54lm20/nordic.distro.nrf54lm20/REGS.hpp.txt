@@ -12,6 +12,8 @@
 
 #define NRF_SPIM_GET(i) ((i) == 0 ? NRF_SPIM00_S : (i) == 22 ? NRF_SPIM22_S : 0)
 
+#define NRF_TWIM_GET(i) ((i) == 21 ? NRF_TWIM21_S : 0)
+
 #define NRF_FICR_S NRF_FICR_NS
 
 #endif

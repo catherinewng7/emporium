@@ -14,6 +14,7 @@ import * as Debug from '@em.lang/Debug.em'
 import * as EdgeT from '@nordic.mcu.nrf54lm20/EdgeT.em'
 import * as GlobalInterrupts from '@em.arch.arm/GlobalInterrupts.em'
 import * as GpioT from '@nordic.mcu.nrf54lm20/GpioT.em'
+import * as I2cT from '@nordic.mcu.nrf54lm20/I2cT.em'
 import * as Idle from '@nordic.mcu.nrf54lm20/Idle.em'
 import * as IntrVec from '@em.arch.arm/IntrVec.em'
 import * as LedT from '@em.utils/LedT.em'
@@ -30,6 +31,9 @@ export { AppUartRx, CacheStats, OneShot }
 export const AppBut = $clone(ButtonT)
 export const AppButEdge = $clone(EdgeT)
 export const AppButPin = $clone(GpioT)
+export const AppI2c = $clone(I2cT)
+export const AppI2cSclPin = $clone(GpioT)
+export const AppI2cSdaPin = $clone(GpioT)
 export const AppInPin = $clone(GpioT)
 export const AppLed = $clone(LedT)
 export const AppLedPin = $clone(GpioT)
@@ -55,6 +59,8 @@ export const BRD_DEFAULTS = {
     /** setting applies to {app,com,sys}Led pins */ activeLowLeds: false,
     pins: {
         appBut: <i16>-1,
+        appI2cScl: <i16>-1,
+        appI2cSda: <i16>-1,
         appIn: <i16>-1,
         appLed: <i16>-1,
         appOut: <i16>-1,
@@ -83,6 +89,13 @@ export function em$configure(): void {
     AppBut.Edge.$$dlg = AppButEdge
     AppButEdge.Pin.$$dlg = AppButPin
     AppButEdge.pin_num.$$val = AppButPin.pin_num.$$val = brd.pins.appBut
+    AppI2c.SclPin.$$dlg = AppI2cSclPin
+    AppI2cSclPin.pin_num.$$val = brd.pins.appI2cScl
+    AppI2c.SdaPin.$$dlg = AppI2cSdaPin
+    AppI2cSdaPin.pin_num.$$val = brd.pins.appI2cSda
+    AppI2c.inst.$$val = 21
+    AppI2c.scl_num.$$val = brd.pins.appI2cScl
+    AppI2c.sda_num.$$val = brd.pins.appI2cSda
     AppInPin.pin_num.$$val = brd.pins.appIn
     AppLed.Pin.$$dlg = AppLedPin
     AppLed.active_low.$$val = brd.activeLowLeds

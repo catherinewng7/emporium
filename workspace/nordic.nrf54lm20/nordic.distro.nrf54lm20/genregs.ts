@@ -19,6 +19,7 @@ const TYPE_SET = new Set<string>([
     'SPIM',
     'TAMPC',
     'TIMER',
+    'TWIM',
     'UART',
     'UARTE',
     'VPR'
@@ -43,12 +44,14 @@ const INSTS = [
     ['SPIM22', 'SPIM'],
     ['TAMPC', 'TAMPC'],
     ['TIMER20', 'TIMER'],
+    ['TWIM21', 'TWIM'],
     ['UARTE30', 'UARTE'],
     ['VPR00', 'VPR'],
 ]
 const INDICIES = [
     ['P', 'GPIO'],
     ['SPIM', 'SPIM'],
+    ['TWIM', 'TWIM'],
 ]
 
 let meta = em.$outfile('REGS.em.ts')
