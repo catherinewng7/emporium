@@ -24,6 +24,7 @@ export function startup(): void {
     e$`NRF_OSCILLATORS_S->XOSC32KI.INTCAP = 0x15`
 
     // e$`NRF_OSCILLATORS_S->PLL.FREQ = 3` // 64 MHz
+    /// TODO: check errata below against nRF54LM20
     // $reg32[0x5005340C] = 1  // errata 37
     // unprotect()
     e$`SCB->NSACR |= (3UL << 10ul)`  // FPU
@@ -49,11 +50,7 @@ export function startup(): void {
     e$`NRF_GLITCHDET_S->CONFIG = (GLITCHDET_CONFIG_ENABLE_Disable << GLITCHDET_CONFIG_ENABLE_Pos)`
     e$`NRF_APPLICATION_ICACHE_S->ENABLE = 1`
 
-    // nRF54LM20: MEMCONF.POWER[n] has CONTROL and RET only (no RET2), and the RAM
-    // section layout differs from the nRF54L15. Until the LM20 section map is
-    // confirmed from the datasheet, leave every RAM section at its reset default
-    // (powered and retained). Safe, but sleep current will be higher than optimal.
-    // TODO(lm20): power down / stop retaining unused RAM sections.
+    /// TODO: power down unused sram (all retained for now)
 
     $R.CLOCK.LFCLK.SRC.$$ = $R.CLOCK_LFCLK_SRC_SRC_LFXO
     $R.CLOCK.TASKS_LFCLKSTART.$$ = 1

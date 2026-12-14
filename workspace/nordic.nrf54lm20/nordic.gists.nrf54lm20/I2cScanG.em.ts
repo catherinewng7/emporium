@@ -1,10 +1,8 @@
 import '@$$emscript'
 export const $U = $declare('MODULE')
 
-// Lists every device on the I2C bus, then reads register 0 of each.
-//
-// Wiring (sensor -> DK): SCL -> P1.12, SDA -> P1.11, power -> VDDIO, GND -> GND.
-// Check that the sensor accepts the DK's VDDIO voltage.
+// sensor: SCL -> P1.12, SDA -> P1.11, power -> VDDIO, GND -> GND
+// check that the sensor accepts the VDDIO voltage
 
 import * as BoardC from '@$distro/BoardC.em'
 
@@ -12,7 +10,7 @@ export const AppI2c = $delegate(BoardC.AppI2c)
 export const SclPin = $delegate(BoardC.AppI2cSclPin)
 export const SdaPin = $delegate(BoardC.AppI2cSdaPin)
 
-// not 2..4: the compiler then skips ALL static setup, leaving every pin number 0
+// $len of 2..4 breaks static init (SEGGER)
 class Buf extends $vector<u8> { $len = 8 }
 
 export namespace em$meta { }
@@ -27,7 +25,7 @@ export function em$run() {
     const sda: u8 = SdaPin.get() ? 1 : 0
     printf`idle bus: scl %d, sda %d (expect 1, 1)\n`(scl, sda)
     let found = 0
-    let addr: u8 = 0x08 // the addresses below and above this range are reserved
+    let addr: u8 = 0x08 // 0x08..0x77 valid, others reserved
     while (addr <= 0x77) {
         if (AppI2c.read(addr, rx.$frame(0, 1))) {
             found += 1

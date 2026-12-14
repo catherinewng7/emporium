@@ -11,7 +11,7 @@ var txd: u8
 
 export function em$run() {
     // setup
-    $R.UARTE30.PSEL.TXD.$$ = 0  /// TODO: fix hard-coded P0.00
+    $R.UARTE30.PSEL.TXD.$$ = 6  /// TODO: fix hard-coded P0.06
     $R.UARTE30.BAUDRATE.$$ = $R.UARTE_BAUDRATE_BAUDRATE_Baud115200
     $R.UARTE30.ENABLE.$$ = $R.UARTE_ENABLE_ENABLE_Enabled
     //

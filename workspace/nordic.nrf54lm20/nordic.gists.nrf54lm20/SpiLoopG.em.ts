@@ -1,7 +1,7 @@
 import '@$$emscript'
 export const $U = $declare('MODULE')
 
-// SPI loopback: join MOSI (P3.00) to MISO (P3.01) with a jumper wire
+// jumper P3.00 (MOSI) to P3.01 (MISO)
 
 import * as BoardC from '@$distro/BoardC.em'
 

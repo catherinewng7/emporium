@@ -1,8 +1,6 @@
 import '@$$emscript'
 export const $U = $declare('MODULE', UartRxI)
 
-// Receive side of UARTE30; ConsoleUart3 owns the transmit side, baud rate, and power-down
-
 import * as $R from '@nordic.distro.nrf54lm20/REGS.em'
 
 import * as Common from '@em.mcu/Common.em'
@@ -44,7 +42,7 @@ export function enable(handler: Handler) {
     ConsoleUart.setStayOn(true)
     RxPin.makeInput()
     RxPin.setInternalPullup(true)
-    selectPin(RxPin.pinId())  // UARTE30 can only use port 0, so PSEL = pin number
+    selectPin(RxPin.pinId())  // port 0, so PSEL = pin number
     e$`NRF_UARTE30_S->DMA.RX.PTR = (uint32_t)&rxd`
     $R.UARTE30.DMA.RX.MAXCNT.$$ = 1
     $R.UARTE30.EVENTS_DMA.RX.END.$$ = 0

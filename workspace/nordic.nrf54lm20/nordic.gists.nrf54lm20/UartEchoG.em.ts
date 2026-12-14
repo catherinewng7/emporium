@@ -1,7 +1,7 @@
 import '@$$emscript'
 export const $U = $declare('MODULE')
 
-// Echoes each character typed on the J-Link virtual COM port (115200 baud)
+// type into the J-Link virtual COM port, 115200 baud
 
 import * as BoardC from '@$distro/BoardC.em'
 import * as Console from '@em.lang/Console.em'

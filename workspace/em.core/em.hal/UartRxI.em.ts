@@ -1,7 +1,7 @@
 import '@$$emscript'
 export const $U = $declare('INTERFACE')
 
-/** Called from interrupt context, once per received byte */
+// called from interrupt, once per byte
 export type Handler = cb_t<[u8]>
 
 export interface $I {

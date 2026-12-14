@@ -1,8 +1,7 @@
 import '@$$emscript'
 export const $T = $declare('TEMPLATE')
 
-// I2C controller on one TWIM instance. The weak internal pull-ups are on, but a real bus
-// should have its own, which most sensor boards include.
+// internal pull-ups are weak; bus needs its own
 
 import * as $R from '@nordic.distro.nrf54lm20/REGS.em'
 
@@ -16,19 +15,19 @@ export namespace em$template {
     export const SclPin = $proxy<GpioI.$I>()
     export const SdaPin = $proxy<GpioI.$I>()
 
-    /** TWIM instance number; only 21 for now. Shares hardware with SPIM21 and UARTE21: use one at a time */
+    // 21 only; shared with SPIM21, UARTE21
     export const inst = $config<u8>()
-    /** 400 kHz instead of 100 kHz */
+    // 400 kHz instead of 100 kHz
     export const fast = $config<bool_t>(false)
 
-    /** (port << 8) | pin, matching the two pins above */
+    // (port << 8) | pin, matching the two pins above
     export const scl_num = $config<i16>(-1)
     export const sda_num = $config<i16>(-1)
 
     export namespace em$meta { }
 
     const POLL_US = 10
-    const TIMEOUT_US = 50_000 // plus the time for the bytes themselves
+    const TIMEOUT_US = 50_000 // plus time per byte
 
     //>> ---- em$targ ---- <<//
 
@@ -81,8 +80,7 @@ export namespace em$template {
         while ($R.TWIM[inst].EVENTS_STOPPED.$$ == 0) {
             if (ok && $R.TWIM[inst].EVENTS_ERROR.$$ != 0) {
                 ok = false
-                // as in Nordic's nrfx_twim driver: the STOP is already on its way only if the
-                // last byte of a plain write was refused
+                // STOP already sent if last byte of a write was NACKed
                 const sh = $R.TWIM[inst].SHORTS.$$
                 const stopping = $R.TWIM[inst].EVENTS_LASTTX.$$ != 0 && (sh & $R.TWIM_SHORTS_LASTTX_STOP_Msk) != 0
                 if (!stopping) $R.TWIM[inst].TASKS_STOP.$$ = 1
@@ -96,7 +94,7 @@ export namespace em$template {
         }
         e$`__DSB()`
         if ($R.TWIM[inst].ERRORSRC.$$ != 0) ok = false
-        // a STOP forced by something else on the bus ends the transfer early without an error
+        // early STOP sets no error
         if (tx_len > 0 && $R.TWIM[inst].DMA.TX.AMOUNT.$$ != tx_len) ok = false
         if (rx_len > 0 && $R.TWIM[inst].DMA.RX.AMOUNT.$$ != rx_len) ok = false
         $R.TWIM[inst].SHORTS.$$ = 0
@@ -104,7 +102,6 @@ export namespace em$template {
         return ok
     }
 
-    /** Input with pull-up, and never driven high: what the TWIM needs on both pins */
     function openDrain(pin: i16) {
         const pid: u8 = pin & 0x1f
         const pn: u8 = pin >> 8

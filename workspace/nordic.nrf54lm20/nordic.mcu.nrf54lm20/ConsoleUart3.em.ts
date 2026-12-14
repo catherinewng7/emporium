@@ -37,7 +37,7 @@ export function put(data: u8) {
     flush()
 }
 
-/** Keeps the UARTE powered during sleep, so it can receive */
+// stay powered during sleep, for receive
 export function setStayOn(enable: bool_t) {
     stay_on = enable
 }
@@ -51,7 +51,7 @@ function sleepEnter() {
 
 function sleepLeave() {
     if (stay_on) return
-    $R.UARTE30.PSEL.TXD.$$ = TxPin.pinId()  // UARTE30 can only use port 0, so PSEL = pin number
+    $R.UARTE30.PSEL.TXD.$$ = TxPin.pinId()  // port 0, so PSEL = pin number
     $R.UARTE30.BAUDRATE.$$ = $R.UARTE_BAUDRATE_BAUDRATE_Baud115200
     $R.UARTE30.ENABLE.$$ = $R.UARTE_ENABLE_ENABLE_Enabled
     //

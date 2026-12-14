@@ -1,11 +1,8 @@
 import '@$$emscript'
 export const $U = $declare('MODULE')
 
-// Takes real measurements with an AD5941: its own DAC makes known voltages, and its ADC reads them back.
-// Same wiring as SpiAd5941IdG. Disconnect any sensor first; nothing has to be connected to the analog pins.
-//
-// The register values are the ones ADI's AD5940 C library writes for the same settings. That library
-// also calibrates the ADC, which this test does not do: expect errors of some mV.
+// wiring as in SpiAd5941IdG; disconnect any sensor first
+// register values from ADI's AD5940 library; ADC not calibrated
 
 import * as BoardC from '@$distro/BoardC.em'
 import * as Common from '@em.mcu/Common.em'
@@ -35,19 +32,19 @@ const REG_INTCFLAG1 = 0x3014
 
 const SINC2RDY = 0x4
 
-// ADCCON: gain 1.5, negative input = the internal 1.11 V reference
+// gain 1.5, negative input = internal 1.11 V reference
 const ADC_BASE = 0x10800
 const MUX_VSET1P1 = 0x0C
-const MUX_VREF2P5 = 0x10 // the 2.5 V reference, divided by 2
+const MUX_VREF2P5 = 0x10 // 2.5 V reference / 2
 const MUX_VZERO0 = 0x17
 const MUX_VBIAS0 = 0x18
 
 const DAC6_CODE = 26 // VZERO0 = 200 + 26 * 64 * 2200 / 4095 = 1094 mV
-const NUM_AVG = 15 // 15 * 6.67 ms = 100 ms, to average out mains hum
+const NUM_AVG = 15 // 15 * 6.67 ms = 100 ms, rejects mains hum
 const VSET_MV = 1110
 const SETTLE_MAX_MS = 20_000
 
-// not 2..4: the compiler then skips ALL static setup, leaving every pin number 0
+// $len of 2..4 breaks static init (SEGGER)
 class Buf extends $vector<u8> { $len = 8 }
 
 export namespace em$meta { }
@@ -70,7 +67,7 @@ export function em$run() {
         printf`no AD5941 after its reset\n`()
         return
     }
-    // the DAC is still powered off, so these patterns make no voltage
+    // DAC still off, so no voltage output
     checkWrite(0x2AAAA)
     checkWrite(0x15555)
     checkWrite(0)
@@ -99,10 +96,10 @@ function checkWrite(val: u32) {
     printf`wrote %08x, read back %08x\n`(val, readReg(REG_LPDACDAT0))
 }
 
-/** Average of NUM_AVG readings, in units of 0.1 mV, relative to the 1.11 V reference */
+// in 0.1 mV, relative to the 1.11 V reference
 function readTenths(mux: u32): i32 {
     writeReg(REG_ADCCON, ADC_BASE | mux)
-    for (const _ of $range(4)) sample() // let the filters settle
+    for (const _ of $range(4)) sample() // filter settling
     let sum: i32 = 0
     for (const _ of $range(NUM_AVG)) sum += sample()
     // (code - 32768) / 32768 * 1.835 V / 1.5, summed over 15 codes: 40.179 per 0.1 mV
@@ -131,7 +128,7 @@ function sample(): i32 {
 }
 
 function setup() {
-    // ADI's AD5940_Initialize()
+    // from AD5940_Initialize()
     writeReg(0x0908, 0x02C9)
     writeReg(0x0C08, 0x206C)
     writeReg(0x21F0, 0x0010)
@@ -149,18 +146,17 @@ function setup() {
     writeReg(REG_PMBW, 0x000C) // low power, 250 kHz bandwidth
     writeReg(REG_BUFSENCON, 0x37) // all reference buffers on
     writeReg(REG_LPREFBUFCON, 0)
-    // 12-bit DAC -> VBIAS0 pin, 6-bit DAC -> VZERO0 pin. The amplifiers that drive
-    // a sensor stay powered off (their reset state) and disconnected.
+    // 12-bit DAC -> VBIAS0, 6-bit DAC -> VZERO0; sensor amplifiers stay off
     writeReg(REG_LPDACCON0, 0x1)
     writeReg(REG_LPDACDAT0, <u32>DAC6_CODE << 12)
     writeReg(REG_LPDACSW0, 0x2A)
-    // ADC at 800 kHz, SINC3 / 4, SINC2 / 1333, notch filter on: 150 readings per second
+    // 800 kHz / 4 / 1333 = 150 readings/sec, notch filter on
     writeReg(REG_AFECON, 0x80000)
     writeReg(REG_ADCCON, ADC_BASE | MUX_VSET1P1)
     writeReg(REG_ADCFILTERCON, 0x1B11)
     writeReg(REG_INTCSEL1, 0xFFFF_FFFF)
     writeReg(REG_INTCCLR, 0xFFFF_FFFF)
-    writeReg(REG_AFECON, 0x90080) // ADC power
+    writeReg(REG_AFECON, 0x90080) // ADC on
     writeReg(REG_AFECON, 0x90180) // start converting
     Common.BusyWait.wait(200_000)
 }
@@ -176,14 +172,14 @@ function sweepStep(mv: u32) {
     printf` mV, waited %d ms\n`(waited)
 }
 
-/** The DAC outputs move slowly: read about twice a second until two readings agree within 0.2 mV */
+// DAC takes seconds to settle; wait for two readings within 0.2 mV
 function settle(mux: u32): i32 {
     let prev = readTenths(mux)
     waited = 0
     while (waited < SETTLE_MAX_MS) {
         Common.BusyWait.wait(360_000)
         const val = readTenths(mux)
-        waited += 500 // roughly: 360 ms, then 19 readings of 6.67 ms, plus SPI time
+        waited += 500 // ~360 ms + 19 * 6.67 ms + SPI time
         const diff = val - prev
         prev = val
         if (diff >= -2 && diff <= 2) return val
@@ -192,7 +188,6 @@ function settle(mux: u32): i32 {
     return prev
 }
 
-/** The AFE may still be starting up, or asleep: the first reads wake it */
 function wakeup(): bool_t {
     for (const _ of $range(50)) {
         if (readReg(REG_ADIID) == ADIID_VALUE) return true
@@ -201,9 +196,7 @@ function wakeup(): bool_t {
     return false
 }
 
-// -- register access: the address goes out in one transaction, the data in the next -- //
-
-/** Registers at 0x1000..0x3014 are 32 bits wide, the others 16 */
+// 0x1000..0x3014 are 32-bit, others 16-bit
 function regSize(addr: u16): u8 {
     return addr >= 0x1000 && addr <= 0x3014 ? 4 : 2
 }
@@ -211,7 +204,7 @@ function regSize(addr: u16): u8 {
 function readReg(addr: u16): u32 {
     setAddr(addr)
     const size = regSize(addr)
-    tx[0] = CMD_READREG // then a dummy byte, then the data
+    tx[0] = CMD_READREG // then dummy byte, data
     Spi.transfer(tx.$frame(0, size + 2), rx.$frame(0, size + 2))
     let val: u32 = 0
     for (const i of $range(size)) val = (val << 8) | rx[i + 2]

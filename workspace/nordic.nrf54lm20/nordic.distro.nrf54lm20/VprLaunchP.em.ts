@@ -44,13 +44,9 @@ export function em$run() {
     while ($R.CLOCK.EVENTS_LFCLKSTARTED.$$ == 0) { }
     $R.REGULATORS.VREGMAIN.DCDCEN.$$ = 1
     //
-    // nRF54LM20: MEMCONF.POWER[n] has CONTROL and RET only (no RET2), and the RAM
-    // section layout differs from the nRF54L15. Until the LM20 section map is
-    // confirmed from the datasheet, leave every RAM section at its reset default
-    // (powered and retained). Safe, but sleep current will be higher than optimal.
-    // TODO(lm20): power down / stop retaining unused RAM sections.
+    /// TODO: power down unused sram (all retained for now)
     //
-    $reg32[0x50040530] |= 0x10
+    $reg32[0x50040530] |= 0x10  /// TODO: verify on nRF54LM20
     $R.VPR00.INITPC.$$ = $cast2<u32>(desc.$$.codeAddr)
     $R.VPR00.CPURUN.$$ = 1
     e$`asm volatile ("wfi")`

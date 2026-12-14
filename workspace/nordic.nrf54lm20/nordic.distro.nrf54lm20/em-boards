@@ -1,23 +1,23 @@
-## Pin values are (port << 8) | pin. Source: Zephyr boards/nordic/nrf54lm20dk DTS files.
+## pins are (port << 8) | pin
 NRF54LM20_DK :
     activeLowLeds:  false
     pins:
-        appBut:     0x11A   ## P1.26  Button 0 (active-low, needs pull-up)
-        appI2cScl:  0x10C   ## P1.12  same pins as Nordic's npm13xx sample
+        appBut:     0x11A   ## P1.26  button 0, active-low
+        appI2cScl:  0x10C   ## P1.12
         appI2cSda:  0x10B   ## P1.11
-        appIn:      0x007   ## P0.07  UARTE30 RXD <- J-Link virtual COM port
-        appLed:     0x116   ## P1.22  LED 0
-        appOut:     0x006   ## P0.06  UARTE30 TXD -> J-Link virtual COM port
-        appSpiCs:   0x302   ## P3.02  Arduino D4
-        appSpiMiso: 0x301   ## P3.01  Arduino D1
-        appSpiMosi: 0x300   ## P3.00  Arduino D0
-        appSpiSck:  0x303   ## P3.03  Arduino D5
-        flashSpiCs:   0x205 ## P2.05  on-board MX25R6435F flash chip
+        appIn:      0x007   ## P0.07  from J-Link virtual COM port
+        appLed:     0x116   ## P1.22  led 0
+        appOut:     0x006   ## P0.06  to J-Link virtual COM port
+        appSpiCs:   0x302   ## P3.02
+        appSpiMiso: 0x301   ## P3.01
+        appSpiMosi: 0x300   ## P3.00
+        appSpiSck:  0x303   ## P3.03
+        flashSpiCs:   0x205 ## P2.05  on-board MX25R6435F
         flashSpiMiso: 0x204 ## P2.04
         flashSpiMosi: 0x202 ## P2.02
         flashSpiSck:  0x201 ## P2.01
-        sysDbgA:    0x105   ## P1.05  Arduino D8
-        sysDbgB:    0x106   ## P1.06  Arduino D7
-        sysDbgC:    0x107   ## P1.07  Arduino D6
-        sysDbgD:    0x305   ## P3.05  Arduino A0
-        sysLed:     0x119   ## P1.25  LED 1
+        sysDbgA:    0x105   ## P1.05
+        sysDbgB:    0x106   ## P1.06
+        sysDbgC:    0x107   ## P1.07
+        sysDbgD:    0x305   ## P3.05
+        sysLed:     0x119   ## P1.25  led 1
